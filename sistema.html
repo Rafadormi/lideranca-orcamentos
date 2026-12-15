@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liderança | Ferragens e orçamentos</title>
+<style>
+:root{--navy:#123b60;--ice:#f5f8fa;--ink:#343d46;--muted:#546575;--line:#d8e2ea;--glass:#45b8e8;--white:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--ice)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}a{color:var(--navy)}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2385bd;outline-offset:3px}
+.shell{width:min(1320px,94vw);margin:auto}header{background:var(--navy);color:white}.top{padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:1.48rem;font-weight:780;letter-spacing:-.04em}.brand small{display:block;color:#cce6f5;font-size:.8rem;font-weight:500;letter-spacing:.02em;margin-top:4px}
+.tag{border:1px solid #81b8d8;border-radius:4px;padding:6px 10px;font-size:.8rem;color:#e8f5ff}nav{background:white;border-bottom:1px solid var(--line)}nav>.shell{display:flex;gap:22px;overflow:auto}nav button{color:var(--muted);white-space:nowrap;background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;padding:15px 2px;font-weight:650}nav button[aria-current=true]{color:var(--navy);border-color:var(--glass)}
+main{padding:32px 0 52px}h1,h2,h3{color:var(--navy);margin:0 0 12px;line-height:1.15}h1{font-size:clamp(1.85rem,4vw,3rem);letter-spacing:-.05em}h2{font-size:1.28rem}h3{font-size:1.03rem}p{margin:0 0 12px;line-height:1.5}.muted,small{color:var(--muted)}.bar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:26px 0 16px}.bar label{flex:1;min-width:180px}.bar label:last-of-type{flex:2}.checkbox{display:flex;gap:6px;align-items:center;padding:10px 0}.checkbox input{width:auto;margin:0}
+label{display:block;font-size:.9rem;font-weight:650;color:var(--navy)}input,select,textarea{display:block;width:100%;margin-top:5px;min-height:42px;padding:8px 10px;background:white;border:1px solid #aebecb;border-radius:5px;color:var(--ink)}textarea{min-height:72px;resize:vertical}.button{border:1px solid var(--navy);border-radius:5px;background:white;color:var(--navy);font-weight:700;padding:9px 13px}.primary{background:var(--navy);color:white}.button:disabled{opacity:.52;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}.card,.panel{border:1px solid var(--line);background:white;border-radius:8px;padding:16px;min-width:0}.card{display:flex;flex-direction:column;gap:10px}.card h3,.card p{margin:0}.card .button{align-self:start;margin-top:auto}.code{font-weight:700;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}.draw{background:#edf5fa;border:1px solid #dae7ef;border-radius:5px;display:grid;place-items:center;padding:4px}.draw svg{width:min(100%,245px);height:132px;display:block}.legend{font-size:.86rem;color:var(--muted)}.total-count{margin-bottom:14px}
+.wide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.full{grid-column:1/-1}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}.split{margin:18px 0;border:0;border-top:1px solid var(--line)}.specs{margin:10px 0 0;padding-left:21px}.specs li{margin-bottom:6px;line-height:1.45}.record{padding:11px 0;border-bottom:1px solid var(--line)}.record:first-child{padding-top:0}.record:last-child{border-bottom:0}.record-line{display:flex;align-items:start;justify-content:space-between;gap:10px}.record p{margin:4px 0}.record button{font-size:.82rem;padding:5px 8px}.total{font-size:1.3rem;color:var(--navy);font-weight:750}.note{background:#eef6fb;border-left:3px solid #72bde8;padding:10px 12px;font-size:.9rem}.source-grid{margin:14px 0 28px}.market li{margin:0 0 10px;line-height:1.45}.status{min-height:24px;margin-top:8px;color:var(--navy);font-weight:650}.technical{padding:12px 0}.technical summary{color:var(--navy);cursor:pointer;font-weight:650}.technical ul{margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--navy)}.table-wrap{overflow:auto}#printable{display:none}[hidden]{display:none!important}
+@media(max-width:760px){.wide{grid-template-columns:1fr}nav>.shell{gap:15px}main{padding-top:23px}}@media(max-width:420px){.form-grid{grid-template-columns:1fr}.top{padding:16px 0}.tag{font-size:.76rem}}
+@media print{body{background:#fff}body>*:not(#printable){display:none!important}#printable{display:block;padding:0;color:#252525}#printable h1{font-size:24pt}#printable .record{break-inside:avoid}#printable .draw{max-width:160px}#printable .draw svg{height:78px}@page{size:A4;margin:16mm}}
+
+.hardware-list{display:grid;gap:9px}.hardware-row{padding:0}.hardware-row>summary{cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px;color:var(--navy);list-style:none}.hardware-row>summary::-webkit-details-marker{display:none}.hardware-row>summary .code::before{content:'+';padding-right:8px}.hardware-row[open]>summary .code::before{content:'−'}.hardware-row[open]>summary{background:#edf5fa;border-radius:8px 8px 0 0}.hardware-content{padding:16px}.hardware-content h3{margin:12px 0 7px}.hardware-status{color:var(--navy);font-size:.76rem;font-weight:650;padding:3px 7px;border:1px solid #acbfcd;border-radius:4px}.kit-detail{padding-top:14px}.kit-detail summary{cursor:pointer;color:var(--navy);font-weight:bold;margin-bottom:8px}
+@media(max-width:540px){.hardware-row>summary{grid-template-columns:54px 1fr}.hardware-status{grid-column:2;justify-self:start}.hardware-content th,.hardware-content td{padding:7px}}
+.quote-item{display:grid;grid-template-columns:46px minmax(120px,180px) minmax(0,1fr);gap:12px;align-items:start}
+.item-num{font-size:1.45rem;font-weight:780;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1;padding-top:6px}
+.quote-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.quote-number{font-size:1.15rem;font-weight:780;color:var(--navy);font-variant-numeric:tabular-nums}.hardware-calc{margin-top:8px}.hardware-calc input{min-height:34px;margin:0}.hardware-calc td{vertical-align:middle}.hw-total{font-weight:750;color:var(--navy);margin:8px 0 0}
+#selected-drawing{margin:0 0 14px}
+#selected-drawing .draw{background:#fff;justify-content:flex-start}
+#selected-drawing .draw svg{width:min(100%,320px);height:auto;max-height:170px}
+.hw-included{background:#eef6fb;border-left:3px solid #72bde8;padding:8px 10px;font-size:.88rem;margin:0 0 8px}
+@media(max-width:640px){.quote-item{grid-template-columns:36px minmax(0,1fr)}.quote-draw{grid-column:1 / -1}}
+@media print{
+  #printable .quote-item{display:grid;grid-template-columns:16mm 46mm minmax(0,1fr);gap:4mm;break-inside:avoid;padding:3mm 0}
+  #printable .item-num{font-size:16pt;color:#123b60}
+  #printable .quote-draw .draw{max-width:none}
+  #printable .quote-draw svg{height:auto;max-height:28mm;width:100%}
+}
+
+</style>
+</head>
+<body>
+<header><div class="shell top"><div class="brand">Liderança<small>Vidros, Esquadrias e ACM · Umuarama, PR</small></div><div class="tag">Catálogo, ferragens e orçamento</div></div></header>
+<nav aria-label="Seções do sistema"><div class="shell">
+<button type="button" data-tab="hardware" aria-current="true">Ferragens</button>
+<button type="button" data-tab="catalog">Catálogo</button>
+<button type="button" data-tab="quote">Orçamento</button>
+<button type="button" data-tab="sources">Referências</button>
+<button type="button" data-tab="model">Modelo do SaaS</button>
+</div></nav>
+<main class="shell">
+<section id="hardware" hidden>
+<h1>Ferragens por tipologia</h1>
+<p class="muted">Consulte as peças de cada modelo, encontre os códigos de referência e leve a tipologia para o orçamento.</p>
+<div class="bar">
+  <label>Especialidade<select id="hardware-family"><option value="">Todas</option></select></label>
+  <label>Buscar modelo, peça ou código<input id="hardware-search" type="search" placeholder="Ex.: 01.04, BT3, 3701, pivô"></label>
+  <label>Lista<select id="hardware-mode"><option value="">Todos os modelos</option><option value="with">Com referência de produto ou peça</option><option value="project">Dependem de projeto</option></select></label>
+</div>
+<p id="hardware-count" class="legend" role="status"></p>
+<div class="hardware-list" id="hardware-list"></div>
+<div class="actions"><button type="button" class="button" id="download-hardware">Exportar base de ferragens em JSON</button></div>
+</section>
+<section id="catalog" hidden>
+<h1>Catálogo de tipologias</h1>
+<p class="muted">Escolha uma configuração pela abertura, pela composição de folhas ou pelo código do catálogo da Liderança.</p>
+<div class="bar"><label>Especialidade<select id="family"><option value="">Todas</option></select></label><label>Buscar por modelo ou código<input id="search" type="search" placeholder="Ex.: 07.05, maxim-ar, camarão"></label><label class="checkbox"><input id="drawings-only" type="checkbox" checked> Somente com desenho</label></div>
+<p class="legend">F = folha ou painel fixo. M = folha móvel. A seta indica o movimento. Os desenhos são esquemáticos e sem escala.</p>
+<p id="count" class="muted total-count" role="status"></p>
+<div id="cards" class="grid"></div>
+</section>
+<section id="quote" hidden>
+<h1>Montar orçamento</h1>
+<p class="muted">Informe as medidas do vão e o custo de cada conjunto. Use o catálogo para escolher uma configuração.</p>
+<div class="wide">
+<form id="item" class="panel">
+<h2>Item do orçamento</h2>
+<div id="selected-drawing"></div>
+<label>Tipologia<select id="selected" required></select></label>
+<div class="form-grid">
+<label>Configuração<select id="variant"></select></label><label>Ambiente<input id="location" placeholder="Ex.: suíte"></label>
+<label>Largura do vão (mm)<input id="width" type="number" min="1" max="99999" step="1" inputmode="numeric"></label>
+<label>Altura do vão (mm)<input id="height" type="number" min="1" max="99999" step="1" inputmode="numeric"></label>
+<label id="return-label" hidden>Largura da lateral (mm)<input id="return-width" type="number" min="1" max="99999" step="1"></label>
+<label id="other-return-label" hidden>Largura da outra lateral (mm)<input id="other-return" type="number" min="1" max="99999" step="1"></label>
+<label>Quantidade de conjuntos<input id="qty" type="number" min="1" max="999" value="1" required></label>
+<label>Vidro ou material<input id="material" placeholder="Ex.: vidro incolor"></label>
+<label>Linha, kit e acabamento<input id="finish" placeholder="Ex.: código do kit / preto fosco"></label>
+<label class="full">Detalhes da configuração<input id="configuration" placeholder="Ex.: sentido da abertura, tipo de bandeira ou posição do puxador"></label>
+</div>
+<div id="quote-hardware" class="technical" hidden>
+<h3>Ferragens do item</h3>
+<p class="hw-included">Quantidades calculadas pela tipologia, pelo vão e pelos conjuntos. O preço unitário fica salvo neste navegador.</p>
+<div id="hardware-calc"></div>
+<p id="quote-parts" class="legend"></p>
+<p id="quote-review" class="legend"></p>
+<label>Referência conferida (opcional)<input id="hardware-reference" placeholder="Código já considerado no custo"></label>
+<div class="actions"><button type="button" id="view-quote-hardware" class="button">Ver composição</button></div>
+</div>
+<p class="muted" id="area" aria-live="polite"></p>
+<hr class="split"><h3>Custos cadastrados por conjunto (R$)</h3>
+<p class="legend">Informe 0 nos campos sem cobrança. O cálculo arredonda o preço de cada conjunto para centavos antes de multiplicar pela quantidade.</p>
+<div class="form-grid">
+<label>Vidro ou chapas<input id="sheet-cost" type="number" min="0" max="9999999" step=".01" required></label>
+<label>Perfis e ferragens<input id="parts-cost" type="number" min="0" max="9999999" step=".01" required></label>
+<label>Instalação e mão de obra<input id="labor-cost" type="number" min="0" max="9999999" step=".01" required></label>
+<label>Frete, perdas e demais custos<input id="extra-cost" type="number" min="0" max="9999999" step=".01" required></label>
+<label>Margem sobre o preço de venda (%)<input id="margin" type="number" min="0" max="99" step=".01" value="0" required></label>
+</div>
+<p id="calc" aria-live="polite"></p>
+<div class="actions"><button type="submit" id="save-item" class="button primary">Adicionar item</button><button type="button" id="stop-edit" class="button" hidden>Cancelar edição</button></div>
+<p id="quote-status" class="status" role="status"></p>
+</form>
+<section class="panel">
+<div class="quote-head"><h2>Pré-orçamento</h2><span class="quote-number" id="quote-number">ORC-0001</span></div>
+<div class="form-grid"><label>Cliente<input id="customer" autocomplete="off"></label><label>Obra ou referência<input id="project" autocomplete="off"></label><label class="full">Condições e observações<textarea id="notes" placeholder="Prazo, validade, forma de pagamento ou necessidade de medição"></textarea></label></div>
+<div id="items"></div><p class="total" id="total"></p>
+<p class="note">Pré-orçamento sujeito à medição, à disponibilidade e à validação técnica. Para guardar os dados da sessão, exporte o JSON.</p>
+<div class="actions"><button type="button" class="button" id="new-quote">Novo orçamento</button><button type="button" class="button primary" id="print">Imprimir / salvar PDF</button><button type="button" class="button" id="quote-export">Exportar JSON</button></div>
+</section>
+</div>
+</section>
+<section id="sources" hidden>
+<h1>Referências e variantes</h1>
+<p class="muted">Os catálogos mostram as configurações de cada sistema. Confira o código da linha do fornecedor antes de cadastrar medidas e peças.</p>
+<div class="grid source-grid" id="source-list"></div>
+<h2>Variações encontradas na pesquisa</h2>
+<ul class="market" id="market"></ul>
+</section>
+<section id="model" hidden>
+<h1>Modelo do SaaS</h1>
+<p class="muted">Estrutura para levar o catálogo e o orçamento ao banco de dados da Liderança.</p>
+<div class="panel table-wrap">
+<table><thead><tr><th scope="col">Cadastro</th><th scope="col">Campos e relações</th></tr></thead><tbody>
+<tr><td>Empresa e usuários</td><td>Empresa, marca, unidade, usuário e perfil de acesso. Relacionar clientes, preços e propostas à empresa.</td></tr>
+<tr><td>Catálogo e variantes</td><td>Especialidade, código Master, abertura, sequência F/M, sentido de abertura, trilhos ou planos, módulos superiores/inferiores, geometria e desenho. Uma tipologia pode ter várias configurações.</td></tr>
+<tr><td>Linha de produto e compatibilidade</td><td>Fabricante, série, revisão de catálogo, vidro, espessura, peso e dimensão por folha, perfis, ferragens, vedação e acionamento. Associar compatibilidade à configuração da linha utilizada.</td></tr>
+<tr><td>Ficha de materiais</td><td>Vínculo com variante e linha, versão, medidas de entrada, códigos dos componentes, fórmulas aprovadas de quantidade, folgas e tolerâncias, acabamento e critério de perda por material.</td></tr>
+<tr><td>Preços e custos</td><td>Fornecedor, unidade (m², m, barra, peça, kit, hora), custo, moeda, validade e histórico. Instalação, frete, demais custos, tributos aplicáveis e política de margem da empresa.</td></tr>
+<tr><td>Orçamento e itens</td><td>Cliente, obra, ambientes, medidas de orçamento e de produção, quantidades, itens, preço, condições e revisões. Registrar a versão da ficha e os valores utilizados em cada proposta.</td></tr>
+<tr><td>Aprovação e produção</td><td>Rascunho, revisão técnica, proposta emitida, aprovação comercial e liberação da produção. Guardar responsável e data. Produção usa medidas conferidas e ficha aprovada.</td></tr>
+</tbody></table>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Dados necessários para automatizar o primeiro orçamento</h2>
+<ol class="specs"><li>Selecionar o código do kit ou a linha que a Liderança usa em cada tipologia piloto.</li><li>Registrar medições reais, folgas, componentes e respectivos custos. Conferir junto a orçamentos já executados.</li><li>Ativar o preço automático por variante quando a ficha de materiais estiver aprovada. Encaminhar sistemas especiais para análise técnica.</li></ol>
+<div class="actions"><button type="button" class="button" id="catalog-export">Exportar catálogo e variantes em JSON</button></div></div>
+</section>
+</main>
+<section id="printable" aria-label="Pré-orçamento para impressão"></section>
+<script id="catalog-data" type="application/json">{"schemaVersion":2,"catalogName":"Catálogo Liderança · numeração da lista de ferragens","researchDate":"2026-12-12","rows":[{"id":"01.01","name":"Correr convencional F1 · 1F+1M ou 2M paralelas"},{"id":"01.02","name":"Correr convencional F2 · 2F+1M central"},{"id":"01.03","name":"Correr convencional F3 · 2F+2M centrais"},{"id":"01.04","name":"Correr telescópico / multi-trilho · 1F+2M ou multi-folha"},{"id":"01.05","name":"Correr com roldana aparente · 1F+1M, 2F+1M, 1F+2M ou 2F+2M"},{"id":"01.06","name":"Canto em L 90° convencional · 2F+2M ou 2F+1M"},{"id":"01.07","name":"Canto em L 90° com roldana aparente · 2F+2M ou 2F+1M"},{"id":"01.08","name":"Box em U · 3F+1M ou 4F+2M"},{"id":"01.09","name":"Giro 90° parede-vidro · 1M ou 2M"},{"id":"01.10","name":"Giro 90° com visor lateral · 1F+1M ou 2F+1M"},{"id":"01.11","name":"Vai-e-vem / pivotante 180° · 1M ou 1F+1M"},{"id":"01.12","name":"Articulado / camarão · 2M, 1F+2M, 3M, 4M ou em L"},{"id":"01.13","name":"Pentagonal / chanfrado 135° · 2F+1M"},{"id":"01.14","name":"Meia-lua / curvo · 1F+1M curvo"},{"id":"01.15","name":"Walk-in fixo ou com defletor · 1F ou 1F+1M"},{"id":"01.16","name":"Box sobre banheira · fixo, 180°, com aba ou de correr"},{"id":"01.17","name":"Box piso-teto · integral ou bipartido"},{"id":"01.18","name":"Cabines sanitárias elevadas"},{"id":"02.01","name":"Painel fixo autoportante sem caixilho"},{"id":"02.02","name":"Portas e janelas autoportantes com ferragens"},{"id":"02.03","name":"Sistemas deslizantes suspensos e retráteis pré-furados"},{"id":"02.04","name":"Portinhas sob bancada, tampos, prateleiras e aparadores"},{"id":"02.05","name":"Painel comparativo de amostras"},{"id":"03.01","name":"Espelho fixo colado oculto · prata, fumê ou bronze"},{"id":"03.02","name":"Parede inteira e painéis de academia"},{"id":"03.03","name":"Espelho fixo com botões inox, moldura ou LED"},{"id":"03.04","name":"Espelho em portas de guarda-roupa e marcenaria"},{"id":"03.05","name":"Espelho articulado de parede ou mosaico geométrico"},{"id":"04.01","name":"Cortina europeia unilateral · giro 90° e empilhamento"},{"id":"04.02","name":"Cortina europeia bilateral · abertura central"},{"id":"04.03","name":"Cortina de vidro em L, U ou curva"},{"id":"04.04","name":"Deslizante paralelo multi-trilhos · sem giro"},{"id":"04.05","name":"Sacadas · roldana aparente ou trilho embutido"},{"id":"04.06","name":"Sacada especial / pé-direito duplo"},{"id":"05.01","name":"Guarda-corpo autoportante · perfil U embutido"},{"id":"05.02","name":"Guarda-corpo autoportante · perfil U aparente"},{"id":"05.03","name":"Guarda-corpo · spigots de base ou suportes pontuais"},{"id":"05.04","name":"Guarda-corpo · standoffs, torres ou pinças laterais"},{"id":"05.05","name":"Guarda-corpo encaixilhado · inox ou alumínio"},{"id":"05.06","name":"Portinhola móvel integrada com mola e trava"},{"id":"06.01","name":"Porta correr convencional 2 folhas · 1F+1M ou 2M"},{"id":"06.02","name":"Porta correr convencional 3 folhas · 2F+1M central"},{"id":"06.03","name":"Porta correr convencional 4 folhas · 2F+2M centrais"},{"id":"06.04","name":"Porta correr 6 folhas · 4F+2M ou 3F+3M"},{"id":"06.05","name":"Porta telescópica / multi-trilhos · 3 a 12+ painéis"},{"id":"06.06","name":"Porta de correr sobre parede · 1M ou 2M"},{"id":"06.07","name":"Porta correr com roldana aparente · Roll Door"},{"id":"06.08","name":"Parede móvel HSW · giro 90° e sem trilho no piso"},{"id":"06.09","name":"Porta de abrir · giro 90°, 1 ou 2 folhas"},{"id":"06.10","name":"Porta pivotante · eixo central ou deslocado"},{"id":"06.11","name":"Porta vai-e-vem · 180°, 1 ou 2 folhas"},{"id":"06.12","name":"Porta articulada / camarão · unilateral ou bilateral"},{"id":"06.13","name":"Porta osciloparalela · 1F+1M"},{"id":"06.14","name":"Porta em ACM com visor / porta com persiana integrada"},{"id":"06.15","name":"Portas automáticas deslizantes e giratórias"},{"id":"07.01","name":"Janela fixa retangular ou bandeira fixa superior"},{"id":"07.02","name":"Janela fixa especial · arco, triângulo, trapézio ou óculo"},{"id":"07.03","name":"Janela correr 2 folhas · 1F+1M ou 2M"},{"id":"07.04","name":"Janela correr 3 folhas · 2F+1M ou 1F+2M telescópica"},{"id":"07.05","name":"Janela correr 4 folhas · 2F+2M ou 4M"},{"id":"07.06","name":"Janela correr 6 folhas · 4F+2M, 3F+3M ou 2F+4M"},{"id":"07.07","name":"Janela de abrir / giro vertical · 1 ou 2 folhas"},{"id":"07.08","name":"Janela maxim-ar · projetante deslizante"},{"id":"07.09","name":"Janela projetante de topo"},{"id":"07.10","name":"Janela de tombar · abertura interna"},{"id":"07.11","name":"Janela basculante · simples ou bateria"},{"id":"07.12","name":"Janela pivotante vertical e reversível"},{"id":"07.13","name":"Janela oscilobatente · 1 ou 2 folhas"},{"id":"07.14","name":"Janela osciloparalela · 1F+1M"},{"id":"07.15","name":"Janela articulada / camarão · 2M a 4M"},{"id":"07.16","name":"Janela guilhotina vertical · 2M ou 3M"},{"id":"07.17","name":"Janela com veneziana de correr ou persiana integrada"},{"id":"07.18","name":"Janela panorâmica, piso-teto ou acústica"},{"id":"08.01","name":"Esquadria reforçada de correr multi-trilhos"},{"id":"08.02","name":"Esquadria de giro, oscilobatente ou osciloparalela multiponto"},{"id":"08.03","name":"Esquadria articulada guiada de grande porte"},{"id":"08.04","name":"Esquadria com persiana, veneziana ou mosquiteiro"},{"id":"08.05","name":"Contramarcos, fixos minimalistas, bandeiras e ripados"},{"id":"09.01","name":"Cobertura fixa inclinada / sobre pergolado"},{"id":"09.02","name":"Cobertura retrátil manual de correr"},{"id":"09.03","name":"Cobertura retrátil motorizada"},{"id":"09.04","name":"Cobertura telescópica de múltiplos planos"},{"id":"09.05","name":"Claraboia fixa, basculante ou maxim-ar"},{"id":"09.06","name":"Cobertura especial · solar, acústica, autolimpante ou insulada"},{"id":"10.01","name":"Divisória fixa piso-teto contínua"},{"id":"10.02","name":"Divisória piso-teto com giro 90° ou pivotante"},{"id":"10.03","name":"Divisória com porta de correr ou roldana aparente"},{"id":"10.04","name":"Divisória móvel HSW · giro 90°"},{"id":"10.05","name":"Divisória industrial / quadriculada · fixa, correr ou articulada"},{"id":"10.06","name":"Divisória acústica ou sanitária coletiva"},{"id":"11.01","name":"Pele de vidro Stick ou Unitizada"},{"id":"11.02","name":"Structural Glazing SSG ou fachada Grid"},{"id":"11.03","name":"Spider Glass ou vidro estrutural portante"},{"id":"11.04","name":"Fachada inclinada ou ventilada"},{"id":"11.05","name":"Fachada com maxim-ar integrado ou brises"},{"id":"12.01","name":"Vitrine fixa panorâmica térrea ou de galeria"},{"id":"12.02","name":"Vitrine com giro, pivotante, vai-e-vem ou porta automática"},{"id":"12.03","name":"Vitrine com correr convencional, telescópico ou Roll Door"},{"id":"12.04","name":"Vitrine recolhível em 90° HSW"},{"id":"12.05","name":"Vitrine articulada / camarão"},{"id":"12.06","name":"Guichês, passa-volumes, balcões e portinholas"},{"id":"13.01","name":"Inspeção de correr, telescópicos e roldana aparente"},{"id":"13.02","name":"Inspeção de cortina de sacada"},{"id":"13.03","name":"Inspeção de portas de giro, pivôs e mola de piso"},{"id":"13.04","name":"Inspeção de maxim-ar, basculantes e coberturas"},{"id":"14.01","name":"Muro fixo · perfil U embutido no baldrame ou mureta"},{"id":"14.02","name":"Muro fixo · spigots ou botões de inox"},{"id":"14.03","name":"Muro fixo · montantes ou pilares verticais"},{"id":"14.04","name":"Portão social em muro de vidro · giro ou pivotante"},{"id":"14.05","name":"Portão veicular em muro de vidro · correr ou basculante"},{"id":"15.01","name":"Fachada em ACM sistema bandeja / cassete"},{"id":"15.02","name":"ACM com fita estrutural VHB"},{"id":"15.03","name":"ACM em platibandas, marquises, testeiras e pilares"},{"id":"15.04","name":"Fachada ventilada em ACM com núcleo FR ou mineral"},{"id":"15.05","name":"Portas monumentais, janelas e portões em ACM"}],"groups":[["01","Box para Banheiro",["blindex"]],["02","Vidro Temperado",["dorma","blindex"]],["03","Espelhos Sob Medida",[]],["04","Fechamento de Sacada",["landy","reiki"]],["05","Guarda-Corpo de Vidro",["landy","hydrotec"]],["06","Portas de Vidro",["dorma","alumake","hydro"]],["07","Janelas de Vidro",["fagma","alumake","suprema","hydro","weiku"]],["08","Esquadrias de Alumínio",["alumake","hydrotec","ecg"]],["09","Cobertura de Vidro",["luz"]],["10","Divisórias de Vidro",["dorma"]],["11","Fachadas de Vidro",["hydrotec"]],["12","Vitrines Comerciais",["dorma","hydrotec"]],["13","Manutenção de Vidros e Ferragens",[]],["14","Muros de Vidro",[]],["15","Revestimento em ACM",["acm","portaacm","portao"]]],"sources":[["fagma","Fagma · Prancha de tipologias","https://www.janelaantiruidosp.com.br/wp-content/uploads/2015/10/Tipologia-de-Janelas-e-Portas.jpg","Elevações de correr, fixos, maxim-ar, abre e tomba, giro e conjuntos com persiana."],["alumake","Alumake · Catálogo de tipologias","https://www.alumake.com.br/catalogo/","Desenhos individuais por linha e código. Inclui conjuntos integrados manuais e motorizados."],["hydro","Hydro · Catálogo comercial, p. 17–19","https://www.hydro.com/contentassets/b426f63368584835bd83974d342e46ea/catalogo-comercial-bc-hydro.pdf#page=17","Compara bandeiras, peitoris, folhas, planos, trilhos e variantes de abertura."],["hydrotec","Hydro · Materiais técnicos por linha","https://www.hydro.com/br/br/aluminio/produtos/sistemas-de-construcao/sistemas-hydro-no-brasil2/materiais-tecnicos/","Catálogos, mapas de perfis, montagem e boletins por sistema residencial, fachada, varanda e portão."],["suprema","Alcoa · Suprema, prancha p. 16","https://api.aecweb.com.br/cls/catalogos/alcoa_suprema.pdf#page=16","Prancha histórica com desenhos frontais de janelas, portas, camarão e maxim-ar."],["weiku","Weiku · Catálogo técnico","https://weiku.com.br/wp-content/uploads/2023/08/Catalogo_tecnico_2023.pdf#page=12","Exemplos de PVC, porta elevável, giro, tombar e oscilobatente."],["blindex","Blindex · Box para banheiro","https://www.blindex.com.br/pt-br/blindex/produtos/por-aplicacao/box-para-banheiro","Frontal, canto, sobre banheira, roldana aparente, articulado e Open."],["landy","Landy Group · Sacada e guarda-corpo","https://www.landygroup.com.br/materiais-para-download/","Manuais, perfis de sacada e componentes de guarda-corpo autoportante."],["reiki","Reiki · Sistema de envidraçamento","https://www.reikiamerica.com.br/institucional/qualidade","Manuais de cortina de vidro e guarda-corpo, com funções distintas no cadastro."],["luz","FormaLux · Coberturas e claraboias","https://www.formalux.com.br/projetos/","Aplicações fixas, retráteis e claraboias do tipo domo."],["dorma","dormakaba · Ferragens e sistemas de vidro","https://www.dormakaba.com/br-pt/oferta/produtos/ferragens-e-sistemas-para-vidro","Ferragens para vidro e sistemas deslizantes ou giratórios."],["acm","Alucomaxx · Catálogos e manuais de ACM","https://alucomaxx.com.br/downloads/","Cores, núcleos, corte, dobra, instalação e fixação de painéis."],["portaacm","DoorMaxx · Portas revestidas em ACM","https://www.alucomaxxcloud.com.br/assets/Doormaxx2.pdf#page=1","Abertura pivotante, giro e soluções com batente oculto."],["portao","Alumiconte · Portão basculante Montrak","https://www.alumiconte.com.br/pt/montrak-conheca-o-novo-sistema-para-portoes-basculantes-da-alumiconte/","Portão basculante com opção de acesso social auxiliar, revestimento e automação."],["ecg","ECG · Biblioteca de projetos por linha","https://ecgsistemas.com/ecg_site/tipologias/index.php","Referência de estrutura de cadastro e filtragem por fabricante, linha e abertura."]],"extra":[["07.05","Janela de correr com fechos e abertura central · trilho embutido ou sobreposto","hydro","Opção da linha"],["07.05","Janela de correr com peitoril fixo inferior","fagma","Variante visual"],["07.03","Janela de correr com bandeira superior fixa","fagma","Variante visual"],["07.05","Janela de correr com bandeira superior mista · maxim-ar nas pontas","fagma","Variante visual"],["07.08","Maxim-ar em módulos com peitoril fixo inferior","suprema","Variante visual"],["07.17","Persiana integrada com acionamento manual ou motorizado","alumake","Acionamento"],["08.01","Encontro de correr a 90° em esquadria de canto","hydro","A confirmar com a Liderança"],["08.01","Porta de correr elevável","hydro","A confirmar com a Liderança"],["08.04","Veneziana de abrir articulada tipo camarão","alumake","A confirmar com a Liderança"],["06.14","Porta de correr com persiana integrada manual ou motorizada","alumake","Acionamento"],["07.13","Oscilobatente em sistema PVC","weiku","A confirmar com a Liderança"],["15.05","Porta de giro revestida em ACM com batente oculto","portaacm","A confirmar com a Liderança"],["15.05","Portão basculante com porta social auxiliar","portao","A confirmar com a Liderança"],["11.05","Brise integrado à fachada","hydrotec","Detalhamento"],["09.05","Domo contínuo em policarbonato","luz","A confirmar com a Liderança"]],"diagrams":[{"id":"01.01","key":"01.01-1","name":"Frontal · uma fixa e uma móvel","type":"sliding","leaves":"FM","form":"box"},{"id":"01.02","key":"01.02-2","name":"Frontal · entrada central","type":"sliding","leaves":"FMF","form":"box"},{"id":"01.03","key":"01.03-3","name":"Frontal · duas fixas e duas móveis","type":"central","leaves":"FMMF","form":"box"},{"id":"01.04","key":"01.04-4","name":"Telescópico · uma fixa e duas móveis","type":"sliding","leaves":"FMM","form":"box"},{"id":"01.05","key":"01.05-5","name":"Frontal · roldana aparente","type":"rollers","leaves":"FM","form":"box"},{"id":"01.06","key":"01.06-6","name":"Canto em L · duas fixas e duas móveis","type":"corner","leaves":"FMMF","form":"box"},{"id":"01.09","key":"01.09-7","name":"Frontal · uma folha de giro","type":"swing","leaves":"M","form":"box"},{"id":"01.12","key":"01.12-8","name":"Frontal · duas articuladas","type":"fold","leaves":"MM","form":"box"},{"id":"01.15","key":"01.15-9","name":"Walk-in · painel fixo","type":"fixed","leaves":"F","form":"box"},{"id":"01.17","key":"01.17-10","name":"Piso ao teto · exemplo de duas folhas","type":"sliding","leaves":"FM","form":"door"},{"id":"03.01","key":"03.01-11","name":"Espelho fixo retangular","type":"fixed","leaves":"F","form":"window"},{"id":"04.01","key":"04.01-12","name":"Cortina de sacada · recolhimento em um lado","type":"stack","leaves":"MMMMM","form":"door"},{"id":"04.04","key":"04.04-13","name":"Sacada · correr paralelo","type":"sliding","leaves":"FMMM","form":"door"},{"id":"05.02","key":"05.02-14","name":"Guarda-corpo · perfil U aparente","type":"rail","leaves":"FFF","form":"window"},{"id":"06.01","key":"06.01-15","name":"Porta de correr · uma fixa e uma móvel","type":"sliding","leaves":"FM","form":"door"},{"id":"06.03","key":"06.03-16","name":"Porta de correr · abertura central","type":"central","leaves":"FMMF","form":"door"},{"id":"06.09","key":"06.09-17","name":"Porta de giro · uma folha","type":"swing","leaves":"M","form":"door"},{"id":"06.10","key":"06.10-18","name":"Porta pivotante · uma folha","type":"pivot","leaves":"M","form":"door"},{"id":"07.01","key":"07.01-19","name":"Janela fixa · um painel","type":"fixed","leaves":"F","form":"window"},{"id":"07.03","key":"07.03-20","name":"Janela de correr · uma fixa e uma móvel","type":"sliding","leaves":"FM","form":"window"},{"id":"07.04","key":"07.04-21","name":"Janela de correr · telescópica","type":"sliding","leaves":"FMM","form":"window"},{"id":"07.05","key":"07.05-22","name":"Janela de correr · duas fixas e duas móveis","type":"central","leaves":"FMMF","form":"window"},{"id":"07.05","key":"07.05-23","name":"Janela de correr · com peitoril fixo","type":"sill","leaves":"FMMF","form":"window"},{"id":"07.06","key":"07.06-24","name":"Janela de correr · seis folhas, opção telescópica","type":"central","leaves":"FMMMMF","form":"window"},{"id":"07.08","key":"07.08-25","name":"Janela maxim-ar · uma folha","type":"awning","leaves":"M","form":"window"},{"id":"07.10","key":"07.10-26","name":"Janela de tombar · uma folha","type":"hopper","leaves":"M","form":"window"},{"id":"07.13","key":"07.13-27","name":"Janela oscilobatente · duas funções","type":"tilt","leaves":"M","form":"window"},{"id":"07.17","key":"07.17-28","name":"Janela de correr · persiana integrada","type":"blind","leaves":"FM","form":"window"},{"id":"12.01","key":"12.01-29","name":"Vitrine fixa · três módulos ilustrativos","type":"fixed","leaves":"FFF","form":"door"},{"id":"15.05","key":"15.05-30","name":"Porta em ACM · pivotante","type":"opaque","leaves":"M","form":"door"},{"id":"15.05","key":"15.05-31","name":"Portão em ACM · exemplo basculante","type":"gate","leaves":"M","form":"door"}],"codeRevision":"2026-12-12-ferragens","hardware":[{"id":"01.01","name":"Correr convencional F1 · 1F+1M ou 2M paralelas","components":"Trilho da linha; rodízios; guias inferiores; batentes; puxadores; suportes de parede; perfil U para a fixa, quando houver","note":"Separar F+M de 2M. O kit Transfer BT2 corresponde à configuração 2M.","review":"Conferir a linha","references":["g3615","g3637","g3611","bt2"]},{"id":"01.02","name":"Correr convencional F2 · 2F+1M central","components":"Trilho; carros da móvel; guia inferior; batentes; puxador; perfis de retenção das duas fixas","note":"Conferir para qual lado a folha recolhe e a passagem resultante. F2 é o código desta tipologia na Liderança; confira a composição nos kits de fabricantes.","review":"Conferir a linha","references":["g3615","g3637"]},{"id":"01.03","name":"Correr convencional F3 · 2F+2M centrais","components":"Trilho de abertura central; carros; guias; batedores; puxadores; encontro central; perfis das fixas","note":"Conferir duas direções de recolhimento e fechamento central.","review":"Conferir a linha","references":["g3615","g3637"]},{"id":"01.04","name":"Correr telescópico / multi-trilho · 1F+2M ou multi-folha","components":"Trilho de múltiplas pistas; carros; guias; sincronizador conforme sistema; batentes; suportes; puxador","note":"Transfer BT3 cobre 1F+2M. Cadastrar kits diferentes para outras composições.","review":"Conferir a linha","references":["bt3"]},{"id":"01.05","name":"Correr com roldana aparente · 1F+1M, 2F+1M, 1F+2M ou 2F+2M","components":"Barra ou tubo do kit; roldanas aparentes com retenção; suportes; guias; limitadores; puxador","note":"Cadastrar kit e sua composição. Aparência similar, furação e retenção variam.","review":"Conferir a linha","references":["eleg"]},{"id":"01.06","name":"Canto em L 90° convencional · 2F+2M ou 2F+1M","components":"Trilhos por face; união angular; carros; guias; puxadores; vedação de canto; perfis U","note":"Medir as duas faces. Identificar se a abertura fica na quina ou em uma única face.","review":"Conferir a linha","references":["g3615","g3637","g3730"]},{"id":"01.07","name":"Canto em L 90° com roldana aparente · 2F+2M ou 2F+1M","components":"Barras por face; união angular da linha; roldanas com retenção; guias; batentes; puxadores","note":"Box Encanto documenta 2F+2M. Para 2F+1M, confirmar outro kit ou projeto do fabricante.","review":"Conferir a linha","references":["encanto"]},{"id":"01.08","name":"Box em U · 3F+1M ou 4F+2M","components":"Perfis de base e canto; ancoragem; barra de estabilização conforme projeto; conjunto da abertura escolhido","note":"Medir as três faces, confirmar carga do retorno e posição dos pontos de ancoragem.","review":"Projeto técnico","references":[]},{"id":"01.09","name":"Giro 90° parede-vidro · 1M ou 2M","components":"Dobradiças de batente ou alvenaria da linha; puxador; batente; vedações","note":"Definir lado, sentido, substrato e furação. Conferir retenção e limite de abertura.","review":"Conferir a linha","references":["g3703"]},{"id":"01.10","name":"Giro 90° com visor lateral · 1F+1M ou 2F+1M","components":"Dobradiças vidro-vidro; perfil da fixa; suporte ou estabilizador; puxador; vedações","note":"Validar o conjunto fixo que recebe a dobradiça e as cargas transmitidas.","review":"Conferir a linha","references":["g3701","gpvv"]},{"id":"01.11","name":"Vai-e-vem / pivotante 180° · 1M ou 1F+1M","components":"Pivôs ou dobradiças de ação dupla do kit; mancal; puxador; perfis de vedação compatíveis","note":"Confirmar sentido, retorno e interferências nos dois lados.","review":"Conferir a linha","references":["certo"]},{"id":"01.12","name":"Articulado / camarão · 2M, 1F+2M, 3M, 4M ou em L","components":"Dobradiça parede-vidro e intermediárias; guia ou carrinho quando previstos; limitador; puxador; vedação","note":"Cada quantidade de folhas, lado de empilhamento ou canto precisa de kit validado.","review":"Conferir a linha","references":["flex","s2024"]},{"id":"01.13","name":"Pentagonal / chanfrado 135° · 2F+1M","components":"Suportes fixos vidro-vidro no ângulo; ferragem móvel do kit para a geometria; vedação angular; puxador","note":"Os códigos Super5 indicados são suportes fixos. Conferir o ângulo útil e a ferragem móvel separadamente.","review":"Conferir a linha","references":["s1321a","s1335","gp135"]},{"id":"01.14","name":"Meia-lua / curvo · 1F+1M curvo","components":"Trilho curvo da linha; roldanas com retenção; guia inferior curva; batentes; perfis e vedação do conjunto","note":"Comprar por raio, arco, altura e lado. Conferir gabarito do kit com fornecedor do vidro curvo.","review":"Projeto técnico","references":[]},{"id":"01.15","name":"Walk-in fixo ou com defletor · 1F ou 1F+1M","components":"Perfil U ou presilhas; calços; estabilizador; dobradiça vidro-vidro e vedação na opção móvel","note":"Conferir posição do chuveiro, ancoragem da fixa e curso do defletor.","review":"Conferir a linha","references":[]},{"id":"01.16","name":"Box sobre banheira · fixo, 180°, com aba ou de correr","components":"Kit de apoio e vedação sobre a borda; dobradiça ou articulação, ou trilho e guia, conforme a abertura","note":"Verificar base, nível, estanqueidade e interferência com misturadores. Box Certo é referência para a versão de giro.","review":"Conferir a linha","references":["certo"]},{"id":"01.17","name":"Box piso-teto · integral ou bipartido","components":"Trilho ou dobradiças do kit; retenção; estabilização; puxadores e vedações da configuração","note":"Conferir altura, peso, apoio superior, ventilação e ferragem por seção. Box Certo é referência para porta bipartida.","review":"Projeto técnico","references":["certo"]},{"id":"01.18","name":"Cabines sanitárias elevadas","components":"Pés reguláveis; montantes; suportes laterais; dobradiças; fecho com indicação; batente; perfis de divisória","note":"Conferir elevação, uso público, acesso e compatibilidade dos painéis.","review":"Projeto técnico","references":[]},{"id":"02.01","name":"Painel fixo autoportante sem caixilho","components":"Perfil de base ou suportes pontuais de sistema; calços; guarnições; fixadores e estabilização especificados","note":"Dimensionar conforme aplicação e ancoragem. Suportes avulsos de fechamento exigem verificação própria.","review":"Projeto técnico","references":["b3006","b3009"]},{"id":"02.02","name":"Portas e janelas autoportantes com ferragens","components":"Correr: carro e guia; giro: dobradiça e contra-fecho; pivotante: pivô e mancal; vai-e-vem: ferragem de ação dupla","note":"Abrir quatro variantes no cadastro. Conferir furação, cargas, e folgas por linha.","review":"Conferir a linha","references":["g3141","g3143","g3144","g1126","dorma"]},{"id":"02.03","name":"Sistemas deslizantes suspensos e retráteis pré-furados","components":"Trilho estrutural; carros; dispositivo de retenção; suportes de vidro; guias; limitadores; amortecimento quando previsto","note":"Verificar suporte superior, peso por folha e gabarito de furação.","review":"Projeto técnico","references":["dorma","g1126"]},{"id":"02.04","name":"Portinhas sob bancada, tampos, prateleiras e aparadores","components":"Portinhas: dobradiças e fecho; prateleiras: suportes com proteção; tampos: bases, apoios e batentes","note":"Cadastrar subtipos por apoio, espessura, carga e espelho ou vidro.","review":"Conferir a linha","references":["s1333"]},{"id":"02.05","name":"Painel comparativo de amostras","components":"Suportes, separadores ou expositor; identificação por amostra","note":"Cadastro de referência e expositor. Tratar os vidros como amostras.","review":"Amostruário","references":[]},{"id":"03.01","name":"Espelho fixo colado oculto · prata, fumê ou bronze","components":"Adesivo próprio para espelho; apoio inicial; espaçadores compatíveis","note":"Conferir a película traseira, o substrato, a umidade e o adesivo escolhido.","review":"Conferir a linha","references":[]},{"id":"03.02","name":"Parede inteira e painéis de academia","components":"Perfil de apoio, proteção de bordas, calços, adesivo adequado ou retenção mecânica prevista","note":"Confirmar substrato e apoio de cada módulo, juntas e manutenção.","review":"Conferir a linha","references":[]},{"id":"03.03","name":"Espelho fixo com botões inox, moldura ou LED","components":"Botões com proteção ou moldura e fixação traseira; opcionais: perfil LED, fonte, difusor e fixação","note":"Abrir variantes. Conferir peso e acesso à fonte; gabarito para espelho furado.","review":"Conferir a linha","references":["s2001"]},{"id":"03.04","name":"Espelho em portas de guarda-roupa e marcenaria","components":"Adesivo compatível; revestimento traseiro ou perfil de contenção; ferragem da porta dimensionada","note":"Recalcular peso final da folha e confirmar compatibilidade com o sistema do móvel.","review":"Conferir a linha","references":[]},{"id":"03.05","name":"Espelho articulado de parede ou mosaico geométrico","components":"Articulado: braço articulado, base, limitador e fixação; mosaico: adesivo, apoio e espaçadores","note":"Cadastrar dois subtipos. Definir peso, alcance da articulação e substrato.","review":"Conferir a linha","references":[]},{"id":"04.01","name":"Cortina europeia unilateral · giro 90° e empilhamento","components":"Trilho superior e inferior; carros/rolamentos; pivôs; estação de giro; guias; fecho; vedações; drenos","note":"Conferir canto de estacionamento, série do sistema e peso das folhas.","review":"Conferir a linha","references":["landy","reiki"]},{"id":"04.02","name":"Cortina europeia bilateral · abertura central","components":"Conjunto de giro em cada lado; carros; pivôs; guias; encontro e travamento centrais; vedações e drenos","note":"Orçar cada grupo e seu canto de recolhimento com manual da mesma linha.","review":"Conferir a linha","references":["landy","reiki"]},{"id":"04.03","name":"Cortina de vidro em L, U ou curva","components":"Trilhos segmentados ou curvos de sistema; transições; carros e guias compatíveis; vedações e drenos","note":"Conferir ângulo, raio e possibilidade de passagem dos painéis entre as faces.","review":"Projeto técnico","references":["landy","reiki"]},{"id":"04.04","name":"Deslizante paralelo multi-trilhos · sem giro","components":"Trilho superior e inferior multipista; carros; guias; fecho; batentes; vedações; drenos","note":"Registrar número de pistas e folhas, sequência de recolhimento e travamento.","review":"Conferir a linha","references":["landy","hydro"]},{"id":"04.05","name":"Sacadas · roldana aparente ou trilho embutido","components":"Carros e perfis da série; acabamento de embutir ou revestimento; componentes de inspeção e drenagem","note":"Tratar como atributo do sistema. Prever acesso à manutenção e verificação de drenagem.","review":"Conferir a linha","references":["landy"]},{"id":"04.06","name":"Sacada especial / pé-direito duplo","components":"Perfis estruturais; carros e retenção da série; ancoragem; travas; acessos de manutenção","note":"Orçar mediante projeto. Avaliar altura, vento, peso, apoio e condições do condomínio.","review":"Projeto técnico","references":["landy"]},{"id":"05.01","name":"Guarda-corpo autoportante · perfil U embutido","components":"Perfil estrutural ensaiado; cunhas e calços; ancoragens; acabamento; drenagem quando prevista","note":"Medir conforme projeto aprovado. Validar altura aplicável, vidro, base e ancoragem como conjunto.","review":"Projeto técnico","references":["landy"]},{"id":"05.02","name":"Guarda-corpo autoportante · perfil U aparente","components":"Perfil estrutural de sobrepor; ancoragens; cunhas; guarnições; tampas e acabamento","note":"Validar sistema ensaiado, suporte e distância às bordas conforme projeto.","review":"Projeto técnico","references":["landy"]},{"id":"05.03","name":"Guarda-corpo · spigots de base ou suportes pontuais","components":"Spigot ou conjunto pontual de sistema ensaiado; guarnições; ancoragens e acabamento","note":"Spigot de base e botão estrutural são soluções distintas. Validar aplicação e furação pelo sistema.","review":"Projeto técnico","references":[]},{"id":"05.04","name":"Guarda-corpo · standoffs, torres ou pinças laterais","components":"Suportes estruturais próprios, espaçadores, guarnições e ancoragens conforme solução","note":"Cadastrar fixação lateral ou frontal e evidência do conjunto de vidro, suporte e base.","review":"Projeto técnico","references":[]},{"id":"05.05","name":"Guarda-corpo encaixilhado · inox ou alumínio","components":"Montantes, bases, perfis de retenção, guarnições, corrimão e terminais do sistema","note":"Validar tipo de vidro, altura e ensaio do conjunto, além do apoio e fixação.","review":"Projeto técnico","references":["hydro","landy"]},{"id":"05.06","name":"Portinhola móvel integrada com mola e trava","components":"Dobradiças ou pivôs com retorno; trava; batente; montantes; fixadores compatíveis","note":"Validar função da barreira, fechamento e trava segundo a aplicação.","review":"Projeto técnico","references":[]},{"id":"06.01","name":"Porta correr convencional 2 folhas · 1F+1M ou 2M","components":"Trilho; carros; guias; batentes; puxador; fechadura e contra-fechadura conforme linha","note":"Separar 1F+1M e 2M; confirmar furação, tipo de carro e ponto de bloqueio.","review":"Conferir a linha","references":["g1126","g3530","g3540","gp9"]},{"id":"06.02","name":"Porta correr convencional 3 folhas · 2F+1M central","components":"Trilho, guias, carros da móvel, fecho, puxador e suportes das fixas","note":"Confirmar direção, curso e conjunto de transpasse.","review":"Conferir a linha","references":["g1126","g3530","g3540"]},{"id":"06.03","name":"Porta correr convencional 4 folhas · 2F+2M centrais","components":"Trilho, carros e guias, encontro central, puxadores e batentes","note":"Definir travamento central e recolhimento de cada lado.","review":"Conferir a linha","references":["g1126","g3530","g3540"]},{"id":"06.04","name":"Porta correr 6 folhas · 4F+2M ou 3F+3M","components":"Linha reforçada; trilhos conforme pistas; carros por folha; guias; batentes e travamento","note":"Conferir peso e vão por folha, vão livre e apoio.","review":"Projeto técnico","references":["hydro","dorma"]},{"id":"06.05","name":"Porta telescópica / multi-trilhos · 3 a 12+ painéis","components":"Kit telescópico com carros, guias, trilhos e sincronização prevista; batentes e fechos","note":"Configurar pistas, sequência de painéis, lado de recolhimento e limites do sistema.","review":"Conferir a linha","references":["hydro","dorma","gpkd"]},{"id":"06.06","name":"Porta de correr sobre parede · 1M ou 2M","components":"Trilho suspenso e suportes para parede; carros; retenção; guia de piso; batentes; puxador","note":"Avaliar área de recolhimento, espessura do conjunto e ancoragem.","review":"Conferir a linha","references":["dorma"]},{"id":"06.07","name":"Porta correr com roldana aparente · Roll Door","components":"Barra ou trilho aparente; roldanas e retenção; suportes; guia; batentes e puxadores","note":"Conferir alinhamento, tipo de suporte e gabarito da linha.","review":"Conferir a linha","references":["dorma"]},{"id":"06.08","name":"Parede móvel HSW · giro 90° e sem trilho no piso","components":"Trilho suspenso; carros; desvios e estacionamento; travas; pivôs; ferragens de extremidade","note":"Seleção por planta, apoio superior e manual. Travas pontuais de piso podem integrar o sistema.","review":"Projeto técnico","references":["hsw"]},{"id":"06.09","name":"Porta de abrir · giro 90°, 1 ou 2 folhas","components":"Dobradiça parede-vidro ou vidro-vidro conforme apoio; puxador; fechadura; contra-peça; batedor","note":"Orçar lado de abertura, espessura, fecho e ponto fixo.","review":"Conferir a linha","references":["g3143","g3144","dorma"]},{"id":"06.10","name":"Porta pivotante · eixo central ou deslocado","components":"Pivô, mancal, ferragem superior/inferior, mola quando prevista, puxador e fechamento","note":"Usar as posições de eixo do fabricante e conferir piso e verga.","review":"Conferir a linha","references":["g3141","g3106","dorma","gp8"]},{"id":"06.11","name":"Porta vai-e-vem · 180°, 1 ou 2 folhas","components":"Mola de piso de dupla ação ou conjunto equivalente; ferragem superior e inferior; pivô e puxador","note":"Selecionar retorno, ângulo, peso por folha e compatibilidade do eixo.","review":"Conferir a linha","references":["bts","g3110"]},{"id":"06.12","name":"Porta articulada / camarão · unilateral ou bilateral","components":"Trilho e carros do sistema; pivôs de extremidade; dobradiças entre folhas; trincos e guias","note":"Conferir número de folhas, lado de recolhimento e capacidade do sistema.","review":"Conferir a linha","references":["g3501","g3503"]},{"id":"06.13","name":"Porta osciloparalela · 1F+1M","components":"Carros e compasso; transmissão e cremonas; placas de fecho e guarnições da linha","note":"Vincular à esquadria homologada. Confirmar peso e curso.","review":"Conferir a linha","references":["hydro"]},{"id":"06.14","name":"Porta em ACM com visor / porta com persiana integrada","components":"ACM: pivô ou dobradiças, fixação do visor e fechadura; persiana: guias, enrolador, comando e ferragens da abertura","note":"Duplicar cadastro por sistema; separar ferragem da porta e do comando da persiana.","review":"Conferir a linha","references":["alu","hydro"]},{"id":"06.15","name":"Portas automáticas deslizantes e giratórias","components":"Operador, trilho/transmissão, sensores, comando, fechadura e guias; conjunto giratório dedicado","note":"Separar linear, telescópica, curva e giratória. Validar projeto elétrico, passagem e segurança.","review":"Projeto técnico","references":["dorma"]},{"id":"07.01","name":"Janela fixa retangular ou bandeira fixa superior","components":"Perfil de retenção, baguete, calços, guarnições e ancoragens","note":"Amarrar ao caixilho ou à base de fixação escolhida.","review":"Conferir a linha","references":[]},{"id":"07.02","name":"Janela fixa especial · arco, triângulo, trapézio ou óculo","components":"Perfis curvados ou usinados, guarnições, baguetes e ancoragens da geometria","note":"Solicitar gabarito do contorno e raios antes de precificar.","review":"Conferir a linha","references":[]},{"id":"07.03","name":"Janela correr 2 folhas · 1F+1M ou 2M","components":"Roldanas ou carros; trilho; guia; fecho concha ou trinco; escovas; batentes","note":"Separar janela de vidro sem caixilho de esquadria de alumínio. Concha e roldana dependem da linha.","review":"Conferir a linha","references":["g3520","alum","gp11"]},{"id":"07.04","name":"Janela correr 3 folhas · 2F+1M ou 1F+2M telescópica","components":"Trilhos, carros, guias e fecho; sincronização se telescópica; escovas e vedação","note":"Configurar cada composição por linha e pistas.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"07.05","name":"Janela correr 4 folhas · 2F+2M ou 4M","components":"Carros, guias, múltiplas pistas, fecho central ou lateral, escovas e batentes","note":"Identificar folhas móveis, ponto de travamento e composição com ou sem bandeira.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"07.06","name":"Janela correr 6 folhas · 4F+2M, 3F+3M ou 2F+4M","components":"Trilho, carros por folha, guias, batentes e fechos; kit sincronizador se telescópica","note":"Conferir quantidade de pistas, massas e vãos por módulo.","review":"Conferir a linha","references":["hydro"]},{"id":"07.07","name":"Janela de abrir / giro vertical · 1 ou 2 folhas","components":"Dobradiças de giro, cremona ou trinco, contra-peças, limitadores e guarnições","note":"Confirmar lado, abertura para dentro ou fora e segunda folha passiva.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"07.08","name":"Janela maxim-ar · projetante deslizante","components":"Braços articulados ou dobradiças dedicadas, fecho com contra-peça, limitador e guarnições","note":"Escolher braço pela série e pelo peso/dimensão. Vidro-alvenaria e vidro-vidro têm fixações distintas.","review":"Conferir a linha","references":["gdb","abra"]},{"id":"07.09","name":"Janela projetante de topo","components":"Dobradiças superiores, limitador de abertura, fecho inferior e guarnições","note":"Confirmar geometria e gabarito. Não cadastrar como maxim-ar só pelo movimento aparente.","review":"Conferir a linha","references":["g3428"]},{"id":"07.10","name":"Janela de tombar · abertura interna","components":"Dobradiças inferiores, limitadores laterais, fecho superior e guarnições","note":"Conferir curso e retenção do conjunto.","review":"Conferir a linha","references":["hydro"]},{"id":"07.11","name":"Janela basculante · simples ou bateria","components":"Pivôs, dobradiças, trinco e contra-trinco; hastes e acionador nos módulos acoplados","note":"Verificar posição do eixo, lado e acoplamento.","review":"Conferir a linha","references":["g3401"]},{"id":"07.12","name":"Janela pivotante vertical e reversível","components":"Pivôs centralizados ou excêntricos, mancais, retenção e fecho","note":"Cadastrar abertura reversível separadamente quando a linha exigir.","review":"Conferir a linha","references":[]},{"id":"07.13","name":"Janela oscilobatente · 1 ou 2 folhas","components":"Kit de transmissão angular, tesoura, pivôs, fechos, contra-fechos e maçaneta","note":"Escolher kit por linha, faixa de medidas, massa e lado.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"07.14","name":"Janela osciloparalela · 1F+1M","components":"Carros, braços, transmissão e fechamentos perimetrais da série","note":"Compatibilizar com perfil e trilho da esquadria.","review":"Conferir a linha","references":["hydro"]},{"id":"07.15","name":"Janela articulada / camarão · 2M a 4M","components":"Dobradiças intermediárias, pivôs, carros ou guias, trincos e batentes","note":"Confirmar peso por folha, recolhimento e modo de travamento.","review":"Conferir a linha","references":["alum"]},{"id":"07.16","name":"Janela guilhotina vertical · 2M ou 3M","components":"Guias laterais, contrapeso ou balanceador, antiqueda do sistema, batentes e travas","note":"Identificar curso, massa, modo de retenção e acesso para manutenção.","review":"Conferir a linha","references":[]},{"id":"07.17","name":"Janela com veneziana de correr ou persiana integrada","components":"Roldanas, guias e fechos da veneziana; enrolador, eixo, guias e comando na versão integrada","note":"Tratar veneziana deslizante e persiana de enrolar como conjuntos distintos.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"07.18","name":"Janela panorâmica, piso-teto ou acústica","components":"Perfis reforçados, ferragens da abertura, vedações e fechos da composição ensaiada","note":"Acústica é atributo do conjunto. Vincular desempenho à configuração e respectiva evidência.","review":"Projeto técnico","references":["hydro"]},{"id":"08.01","name":"Esquadria reforçada de correr multi-trilhos","components":"Marcos e trilhos da linha, roldanas, fecho, guias, escovas, drenos e reforços","note":"Registrar largura, massa e trilhos por configuração da série.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"08.02","name":"Esquadria de giro, oscilobatente ou osciloparalela multiponto","components":"Cremona e transmissão, contra-peças, guarnições, dobradiças ou carros e braços","note":"Separar mecanismos. Conferir usinagem e quantidade de pontos por linha.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"08.03","name":"Esquadria articulada guiada de grande porte","components":"Trilho estrutural, carros, guias, dobradiças, trincos e ancoragens da linha","note":"Validar cargas, suporte do vão e recolhimento.","review":"Projeto técnico","references":["hydro","alum"]},{"id":"08.04","name":"Esquadria com persiana, veneziana ou mosquiteiro","components":"Eixo/rolo e guias, fita ou motor da persiana; fechos e roldanas de veneziana; tela, guias e puxadores do mosquiteiro","note":"Três complementos com kits e unidades próprias.","review":"Conferir a linha","references":["hydro","alum"]},{"id":"08.05","name":"Contramarcos, fixos minimalistas, bandeiras e ripados","components":"Contramarco, chumbadores ou presilhas, calços, guarnições, terminais e fixadores; baguete para vidro","note":"Tratar acabamento ripado e preenchimento envidraçado conforme sistema.","review":"Conferir a linha","references":["hydro"]},{"id":"09.01","name":"Cobertura fixa inclinada / sobre pergolado","components":"Perfis estruturais, pressão e remate, guarnições, calços, fixadores, rufos e calhas","note":"Caimento deve ser definido pelo sistema e projeto. Conferir apoio, vento, carga e drenagem.","review":"Projeto técnico","references":["luz"]},{"id":"09.02","name":"Cobertura retrátil manual de correr","components":"Trilhos, carros, guias, retenção mecânica, batentes, travas, rufos e drenagem","note":"Validar módulos, carregamentos e travamento em posição.","review":"Projeto técnico","references":["luz"]},{"id":"09.03","name":"Cobertura retrátil motorizada","components":"Conjunto do tipo manual mais operador, transmissão, fim de curso, comando e proteções","note":"Validar motorização, elétrica, comando e acesso à manutenção.","review":"Projeto técnico","references":["luz"]},{"id":"09.04","name":"Cobertura telescópica de múltiplos planos","components":"Pistas, carros, guias, dispositivos de retenção e sincronização, batentes, vedações e drenagem","note":"Dimensionar entre módulos e conferir ancoragem, estacionamento e cursos.","review":"Projeto técnico","references":["luz"]},{"id":"09.05","name":"Claraboia fixa, basculante ou maxim-ar","components":"Base de remate, calços e vedação, dobradiças ou braços e limitador se móvel, comando se previsto","note":"Conferir a abertura e a exposição a vento/chuva; validar substrato e acesso.","review":"Projeto técnico","references":["luz"]},{"id":"09.06","name":"Cobertura especial · solar, acústica, autolimpante ou insulada","components":"Perfis e guarnições compatíveis com o vidro, apoios, fixação, vedação e drenagem do sistema","note":"Cadastrar benefício pelo vidro e pelo conjunto. Validar alinhamento, carga e compatibilidade.","review":"Projeto técnico","references":["luz"]},{"id":"10.01","name":"Divisória fixa piso-teto contínua","components":"Perfis de piso e teto, perfis laterais, apoios, guarnições, juntas e fixadores","note":"Medir desnível e conferir suporte superior e movimento da estrutura.","review":"Conferir a linha","references":["dorma"]},{"id":"10.02","name":"Divisória piso-teto com giro 90° ou pivotante","components":"Perfis da divisória; dobradiças ou pivôs/mancais; fechadura e contra-peça; puxador e batente","note":"Separar giro lateral de pivô; conferir linha, furação e travamento.","review":"Conferir a linha","references":["dorma","g3141","g3143"]},{"id":"10.03","name":"Divisória com porta de correr ou roldana aparente","components":"Trilho suspenso, carros/roldanas, guias e batentes; ferragens das fixas; retenção","note":"Cadastrar variante embutida ou aparente e verificar fixação superior.","review":"Conferir a linha","references":["dorma","g1126"]},{"id":"10.04","name":"Divisória móvel HSW · giro 90°","components":"Trilho aéreo, carros, módulo de estacionamento, pivôs terminais, travas e vedação da série","note":"Analisar suporte superior e área de recolhimento com manual do sistema.","review":"Projeto técnico","references":["hsw"]},{"id":"10.05","name":"Divisória industrial / quadriculada · fixa, correr ou articulada","components":"Perfis de quadro e travessas, baguetes, guarnições; kit da abertura quando móvel","note":"Cadastrar segmentação aparente ou estrutural, tipos de abertura e ferragens.","review":"Conferir a linha","references":[]},{"id":"10.06","name":"Divisória acústica ou sanitária coletiva","components":"Acústica: vedação perimetral e sistema ensaiado; sanitária: pés, suportes, dobradiças e indicador livre/ocupado","note":"Dois sistemas distintos. Conferir uso, desempenho e manutenção.","review":"Conferir a linha","references":["dorma"]},{"id":"11.01","name":"Pele de vidro Stick ou Unitizada","components":"Montantes, travessas ou caixilhos unitizados; ancoragens, suportes, guarnições, acessos e drenos","note":"Cadastrar duas linhas. Orçar com projeto, cargas e detalhamento de interfaces.","review":"Projeto técnico","references":["hydro"]},{"id":"11.02","name":"Structural Glazing SSG ou fachada Grid","components":"Ancoragens; perfis; colagem estrutural e/ou retenção mecânica conforme sistema; vedação e drenagem","note":"Selante estrutural e vedação perimetral têm funções diferentes. Validar substratos, série e ensaios.","review":"Projeto técnico","references":["hydro"]},{"id":"11.03","name":"Spider Glass ou vidro estrutural portante","components":"Aranhas, rótulas e ancoragens projetadas; em vidro portante, conexões e apoios definidos pelo cálculo","note":"Validar esforços, furação e especificação integral. Suporte de vidro comum não é equivalente.","review":"Projeto técnico","references":[]},{"id":"11.04","name":"Fachada inclinada ou ventilada","components":"Inclinada: apoios, ancoragem, vedações e drenos; ventilada: consoles, subestrutura, clipagem e juntas","note":"Ângulo observado é dado de projeto. Confirmar sistema, suporte e cargas.","review":"Projeto técnico","references":["hydro"]},{"id":"11.05","name":"Fachada com maxim-ar integrado ou brises","components":"Braços e travas da janela integrada; brise: eixos ou suportes, travas, comando se móvel e fixação","note":"Conferir compatibilidade com a fachada e os esforços de vento.","review":"Projeto técnico","references":["hydro","abra"]},{"id":"12.01","name":"Vitrine fixa panorâmica térrea ou de galeria","components":"Perfis de retenção, apoios, calços, guarnições, encaixes e ancoragens","note":"Validar altura e dimensão, suporte superior e aplicação térrea.","review":"Projeto técnico","references":["hydro"]},{"id":"12.02","name":"Vitrine com giro, pivotante, vai-e-vem ou porta automática","components":"Ferragens da abertura selecionada; fechos e controle de acesso previstos; retenção das fixas","note":"Vincular itens por configuração. Conferir operação e rota de saída aplicável.","review":"Projeto técnico","references":["dorma","bts"]},{"id":"12.03","name":"Vitrine com correr convencional, telescópico ou Roll Door","components":"Trilhos, carros/roldanas, guias, batentes, puxadores e fechamento; sincronização se telescópico","note":"Separar abertura convencional, telescópica e aparente; conferir suporte e peso.","review":"Conferir a linha","references":["dorma"]},{"id":"12.04","name":"Vitrine recolhível em 90° HSW","components":"Trilho aéreo, carros, desvios, módulos de estacionamento, pivôs e travas","note":"Validar planta, carga do suporte superior e estacionamento.","review":"Projeto técnico","references":["hsw"]},{"id":"12.05","name":"Vitrine articulada / camarão","components":"Trilho, carros, pivôs, dobradiças de ligação, guias, trincos e batentes","note":"Conferir vão livre e lado de estacionamento; selecionar componentes da mesma série.","review":"Conferir a linha","references":["g3501","g3503"]},{"id":"12.06","name":"Guichês, passa-volumes, balcões e portinholas","components":"Perfis de guichê, puxadores/trincos, guias ou dobradiças, fechos e apoios conforme abertura","note":"Cadastrar por função, movimentação e necessidade de travamento.","review":"Conferir a linha","references":[]},{"id":"13.01","name":"Inspeção de correr, telescópicos e roldana aparente","components":"Triar trilho, folga, carros, retenção, sincronizador, guia, batente e fecho","note":"Identificar fabricante, código anterior, desgaste, furação e revisão da peça.","review":"Inspeção","references":[]},{"id":"13.02","name":"Inspeção de cortina de sacada","components":"Triar desgaste de rolamentos, estação de giro, pivôs, fechos, guias, vedações e drenos","note":"Registrar linha, quantidade de folhas, acesso e histórico. Orçar após inspeção.","review":"Inspeção","references":["landy","reiki"]},{"id":"13.03","name":"Inspeção de portas de giro, pivôs e mola de piso","components":"Triar pivôs, mancais, mola ou dobradiça, apoio, folgas, batente e fechamento","note":"Identificar eixo compatível, estado da base e causa de atrito ou vazamento.","review":"Inspeção","references":["bts"]},{"id":"13.04","name":"Inspeção de maxim-ar, basculantes e coberturas","components":"Triar braços, limitadores, fechos, dobradiças, aros, vedações, drenos e fixação","note":"Registrar posição, linha e pares direito/esquerdo antes de comprar.","review":"Inspeção","references":["g3401","abra"]},{"id":"14.01","name":"Muro fixo · perfil U embutido no baldrame ou mureta","components":"Perfil estrutural, calços e guarnições, ancoragens, drenagem e arremates definidos pelo projeto","note":"Conferir vento, bordas, base e dimensões. Em desnível, avaliar também a função de guarda-corpo.","review":"Projeto técnico","references":[]},{"id":"14.02","name":"Muro fixo · spigots ou botões de inox","components":"Conjunto ancorado de base ou de fixação pontual de projeto; guarnições e apoios compatíveis","note":"Validar aplicação externa e desenho do suporte para o painel e a base.","review":"Projeto técnico","references":[]},{"id":"14.03","name":"Muro fixo · montantes ou pilares verticais","components":"Pilares, sapatas e ancoragens, perfis ou grampos de retenção, guarnições e tampas","note":"Validar cargas de vento, vãos, fundação e corrosão.","review":"Projeto técnico","references":[]},{"id":"14.04","name":"Portão social em muro de vidro · giro ou pivotante","components":"Pivôs ou dobradiças, quadro portante, fechadura, contra-peça, batentes e puxadores","note":"Conferir esforços e evitar transferências de carga para painéis sem previsão de projeto.","review":"Projeto técnico","references":[]},{"id":"14.05","name":"Portão veicular em muro de vidro · correr ou basculante","components":"Correr: trilho, rodas, guia e trava; basculante: braços, mancais, balanceamento e retenção; operador se houver","note":"Projeto específico de estrutura, vidro e automação. Kit de portão para outro revestimento não comprova aplicação com vidro.","review":"Projeto técnico","references":[]},{"id":"15.01","name":"Fachada em ACM sistema bandeja / cassete","components":"Subestrutura, consoles, perfis, rebites ou parafusos do sistema, juntas, calços e remates","note":"Verificar combinação de metais e movimentação térmica. Orçar por painel e subestrutura.","review":"Projeto técnico","references":["alu"]},{"id":"15.02","name":"ACM com fita estrutural VHB","components":"Fita da aplicação aprovada, primer se especificado, limpeza, espaçadores, subestrutura e retenção prevista","note":"Vincular fita a substrato, acabamento e projeto. Definir por ficha técnica e ensaio aplicável.","review":"Projeto técnico","references":["alu"]},{"id":"15.03","name":"ACM em platibandas, marquises, testeiras e pilares","components":"Subestrutura, clipes ou fixação mecânica, perfis de remate, juntas e pingadeiras","note":"Conferir exposição, suporte, drenagem, núcleo e acesso para montagem.","review":"Projeto técnico","references":["alu"]},{"id":"15.04","name":"Fachada ventilada em ACM com núcleo FR ou mineral","components":"Consoles, perfis e clipagem do sistema ventilado, juntas, arremates e barreiras previstas no projeto","note":"Conferir requisitos de reação ao fogo, ancoragem e compatibilidade do conjunto.","review":"Projeto técnico","references":["alu"]},{"id":"15.05","name":"Portas monumentais, janelas e portões em ACM","components":"Giro/pivô: dobradiças ou pivôs, fechamento e batentes. Correr: rodas, trilhos e guias. Basculante: conjunto de giro, balanceamento e retenção.","note":"Criar variantes de porta, janela, portão social e veicular. Confirmar peso do painel e manual do sistema.","review":"Projeto técnico","references":["portaacm","portao"]}],"partReferences":[{"id":"g3615","code":"3615","brand":"GMS / Blindex","name":"Roldízio excêntrico com rolamento","kind":"peça","page":"18","document":"gms"},{"id":"g3637","code":"3637","brand":"GMS / Blindex","name":"Puxador de latão para box","kind":"peça","page":"18","document":"gms"},{"id":"g3611","code":"3611 / 3612","brand":"GMS / Blindex","name":"Suportes de parede esquerdo e direito","kind":"peça","page":"18","document":"gms"},{"id":"g3730","code":"3730","brand":"GMS / Blindex","name":"Cantoneira central para box","kind":"peça","page":"20","document":"gms"},{"id":"g3703","code":"3703 / 3704","brand":"GMS / Blindex","name":"Dobradiças automáticas de batente esquerda e direita","kind":"peça","page":"19","document":"gms"},{"id":"g3701","code":"3701 / 3702","brand":"GMS / Blindex","name":"Dobradiças automáticas vidro-vidro esquerda e direita","kind":"peça","page":"19","document":"gms"},{"id":"g3141","code":"3141","brand":"GMS / Blindex","name":"Dobradiça de porta pivotante","kind":"peça","page":"9","document":"gms"},{"id":"g3143","code":"3143","brand":"GMS / Blindex","name":"Dobradiça vidro-vidro","kind":"peça","page":"9","document":"gms"},{"id":"g3144","code":"3144","brand":"GMS / Blindex","name":"Dobradiça de batente","kind":"peça","page":"9","document":"gms"},{"id":"g1126","code":"1126","brand":"GMS / Linha Santa Marina","name":"Carro para porta de correr com dois rolamentos","kind":"peça","page":"28","document":"gms"},{"id":"g3530","code":"3530 / 3534","brand":"GMS / Blindex","name":"Fechadura de correr e contra-fechadura","kind":"peça","page":"16","document":"gms"},{"id":"g3540","code":"3540","brand":"GMS / Blindex","name":"Puxador de porta de correr","kind":"peça","page":"17","document":"gms"},{"id":"g3106","code":"3106","brand":"GMS / Blindex","name":"Mancal inferior de pivotante","kind":"peça","page":"7","document":"gms"},{"id":"g3110","code":"3110","brand":"GMS / Blindex","name":"Dobradiça inferior para mola","kind":"peça","page":"7","document":"gms"},{"id":"g3501","code":"3501 / 3502","brand":"GMS / Blindex","name":"Dobradiças superior e inferior para sanfonada","kind":"peça","page":"16","document":"gms"},{"id":"g3503","code":"3503 / 3504","brand":"GMS / Blindex","name":"Carros superior e inferior para porta sanfonada","kind":"peça","page":"16","document":"gms"},{"id":"g3520","code":"3520","brand":"GMS / Blindex","name":"Rodízio excêntrico para porta de correr; aplicação em janela a confirmar","kind":"peça","page":"16","document":"gms"},{"id":"gdb","code":"DB1052 / DB1055","brand":"GMS / Linha Santa Marina","name":"Dobradiças maxim-ar vidro-alvenaria e vidro-vidro","kind":"peça","page":"46","document":"gms"},{"id":"g3428","code":"3428 / 3429","brand":"GMS / Blindex","name":"Dobradiças de janela projetante direita e esquerda","kind":"peça","page":"15","document":"gms"},{"id":"g3401","code":"3401 / 3402","brand":"GMS / Blindex","name":"Dobradiça e suporte para basculante","kind":"peça","page":"13","document":"gms"},{"id":"gp135","code":"Box chanfrado a 135°","brand":"Glasspeças","name":"Exemplo de box de abrir com dobradiça vidro-vidro. Conferir código e gabarito na figura.","kind":"projeto","page":"92","document":"gp"},{"id":"gpvv","code":"Box com 1 fixo lateral","brand":"Glasspeças","name":"Exemplo com dobradiça vidro-vidro. Conferir desenho e lado.","kind":"projeto","page":"92","document":"gp"},{"id":"gpkd","code":"KD / KE","brand":"Glasspeças","name":"Kit deslizante com carrinho direito ou esquerdo; detalhado por número de móveis. A fechadura e o suporte 1302 são cobrados à parte quando exigidos.","kind":"kit","page":"83","document":"gp"},{"id":"gp9","code":"Kit 9 · 3530G + 3534G","brand":"Glasspeças","name":"Fechadura e contra-fechadura vidro-vidro para porta de correr","kind":"kit parcial","page":"90","document":"gp"},{"id":"gp11","code":"Kit 11 · 3532G + 3536G","brand":"Glasspeças","name":"Conjunto de fechamento vidro-vidro para janela de correr","kind":"kit parcial","page":"91","document":"gp"},{"id":"gp8","code":"Kit 8","brand":"Glasspeças","name":"Conjunto de ferragens para porta dupla pivotante","kind":"kit","page":"90","document":"gp"},{"id":"b3006","code":"3006","brand":"Blindex Linha 3000","name":"Suporte vertical simples para vidro; conferir aplicação, sem atribuir função estrutural automática","kind":"peça","page":"3","document":"bl"},{"id":"b3009","code":"3009","brand":"Blindex Linha 3000","name":"Suporte simples de canto para vidro","kind":"peça","page":"3","document":"bl"},{"id":"s1321a","code":"1321A","brand":"Super5","name":"Suporte central sem núcleo para união a 135°","kind":"peça","page":"18","document":"super"},{"id":"s1335","code":"1335","brand":"Super5","name":"Suporte fixo de união a 135°","kind":"peça","page":"20","document":"super"},{"id":"s1333","code":"1333","brand":"Super5","name":"Suporte para prateleira","kind":"peça","page":"19","document":"super"},{"id":"s2001","code":"2001","brand":"Super5","name":"Parafuso para espelho com furação","kind":"peça","page":"48","document":"super"},{"id":"s2024","code":"2024 / 2025","brand":"Super5","name":"Kits articulados frontais das larguras listadas no catálogo","kind":"kit","page":"50","document":"super"},{"id":"bt2","code":"Transfer Box BT2","brand":"Tec-Vidro","name":"Kit para duas folhas móveis. Aplicação 01.01, variante 2M.","kind":"kit","page":"5–7","document":"tec"},{"id":"bt3","code":"Transfer Box BT3","brand":"Tec-Vidro","name":"Kit telescópico para uma fixa e duas móveis. Aplicação 01.04, variante 1F+2M.","kind":"kit","page":"15–17","document":"tec"},{"id":"eleg","code":"Box Elegance","brand":"Ideia Glass","name":"Roldanas aparentes. A composição e o tipo de tubo precisam ser definidos por variante.","kind":"linha","page":"","document":"elegance"},{"id":"encanto","code":"Box Encanto","brand":"Ideia Glass","name":"Kit de canto com roldanas aparentes para 2F+2M.","kind":"kit","page":"","document":"ideiaenc"},{"id":"certo","code":"Box Certo","brand":"Ideia Glass","name":"Giro de até 180°. Fabricante publica aplicações de canto, frente, banheira e porta bipartida.","kind":"linha","page":"","document":"ideiacerto"},{"id":"flex","code":"Box Flex","brand":"Ideia Glass","name":"Linha de box com porta articulada.","kind":"linha","page":"","document":"ideiaflex"},{"id":"abra","code":"BRA-400","brand":"Alumiconte","name":"Braço articulado de 270 mm para maxim-ar. Referência de linha, conferir bitola e limites antes de selecionar.","kind":"peça","page":"Índice p. 39; ficha 2.10","document":"alum"},{"id":"alum","code":"Catálogo de componentes","brand":"Alumiconte","name":"Componentes por linha de esquadria. Conferir código, furação, folha e perfil correspondente.","kind":"catálogo","page":"","document":"alum"},{"id":"hydro","code":"Materiais técnicos por linha","brand":"Hydro","name":"Mapas de perfis e manuais de esquadrias, fachadas, guarda-corpos e portões.","kind":"catálogo","page":"","document":"hydro"},{"id":"landy","code":"Sacada, box e guarda-corpo","brand":"Landy Group","name":"Manuais e catálogos por aplicação. Conferir a revisão e a configuração do sistema.","kind":"catálogo","page":"","document":"landy"},{"id":"reiki","code":"Sistema de envidraçamento","brand":"Reiki","name":"Referência de cortina de sacada e manuais por sistema.","kind":"catálogo","page":"","document":"reiki"},{"id":"dorma","code":"Ferragens e sistemas para vidro","brand":"dormakaba","name":"Linhas de portas deslizantes e ferragens para portas e painéis temperados.","kind":"catálogo","page":"","document":"dorma"},{"id":"bts","code":"BTS 84 / BTS 55","brand":"dormakaba","name":"Exemplos de mola de piso para portas de dupla ação. Conferir eixo e limites.","kind":"linha","page":"","document":"bts"},{"id":"hsw","code":"HSW EASY Safe","brand":"dormakaba","name":"Sistema suspenso de paredes móveis. Os tipos de painéis e o estacionamento dependem do projeto.","kind":"linha","page":"46","document":"hsw"},{"id":"luz","code":"OpenSky e Domolar","brand":"FormaLux","name":"Referências de cobertura retrátil e claraboia.","kind":"linha","page":"","document":"luz"},{"id":"alu","code":"Guias de ACM","brand":"Alucomaxx","name":"Catálogos e manuais do painel, corte, dobra, instalação e fixação.","kind":"catálogo","page":"","document":"alu"},{"id":"portaacm","code":"DoorMaxx","brand":"Alucomaxx","name":"Portas revestidas em ACM com giro e pivô.","kind":"linha","page":"","document":"portaacm"},{"id":"portao","code":"Montrak","brand":"Alumiconte","name":"Sistema para portões basculantes. Conferir peso, revestimento e versão do kit.","kind":"linha","page":"","document":"portao"}],"documents":[{"id":"gms","name":"Catálogo GMS Blindex","url":"https://chatgpt.com/library?file_id=libfile_3a763b1087248191970ef5bc5dad8bec&account_id=personal"},{"id":"bl","name":"Blindex Linha 3000","url":"https://chatgpt.com/library?file_id=libfile_1c2881e64f1c819198c0400e082d75aa&account_id=personal"},{"id":"gp","name":"Glasspeças · edição 2017","url":"https://chatgpt.com/library?file_id=libfile_c19741d930a481918eec9f6240d88ff6&account_id=personal"},{"id":"super","name":"62954881-Catalogo-Ferragens-Vidro-Super5.pdf · pasta do projeto","url":null},{"id":"tec","name":"Tec-Vidro · Transfer Box, revisão fev. 2022","url":"https://www.tecvidro.com.br/tecvidro18/wp-content/uploads/2022/02/manual-transfer-box-2022.pdf"},{"id":"elegance","name":"Ideia Glass · Elegance","url":"https://www.ideiaglass.com.br/dicas/box-elegance-com-3-folhas-de-vidro-box-de-roldanas-aparentes-shorts-do-youtube/"},{"id":"ideiaenc","name":"Ideia Glass · Box Encanto","url":"https://www.ideiaglass.com.br/box-de-banheiro/box-encanto/"},{"id":"ideiacerto","name":"Ideia Glass · Box Certo","url":"https://www.ideiaglass.com.br/box-de-banheiro/box-certo/"},{"id":"ideiaflex","name":"Ideia Glass · Box Flex","url":"https://www.ideiaglass.com.br/box-de-banheiro/box-flex/"},{"id":"alum","name":"Alumiconte · Componentes, revisão 25","url":"https://www.alumiconte.com.br/wp-content/uploads/2025/12/CATALOGO-TECNICO_COMPONENTES-rev-25-web.pdf"},{"id":"bts","name":"dormakaba · Molas de piso","url":"https://www.dormakaba.com/br-pt/oferta/produtos/molas-e-barras-antipanico/molas-para-portas"},{"id":"hsw","name":"dormakaba · HSW EASY Safe","url":"https://my.dormakaba.com/medias/TB-054440-HSW-low-GB-2101.pdf?context=bWFzdGVyfHJvb3R8Mjg3ODc4NDd8YXBwbGljYXRpb24vcGRmfGg1ZC9oOGIvODk2MjU4NjkzNTMyNi5wZGZ8ZTkxZjY4YjY5Y2IxZGUyZTdmZDE4ODQ0YzQ2MWE4MmFiYWRkZjdmMjE4ZjU1MTRkNTNjMzQyMjA0N2I0MTMwMg#page=46"},{"id":"hydro","name":"Hydro · Materiais técnicos","url":"https://www.hydro.com/br/br/aluminio/produtos/sistemas-de-construcao/sistemas-hydro-no-brasil2/materiais-tecnicos/"},{"id":"landy","name":"Landy Group · Catálogos e manuais","url":"https://www.landygroup.com.br/materiais-para-download/"},{"id":"reiki","name":"Reiki · Manuais de envidraçamento","url":"https://www.reikiamerica.com.br/institucional/qualidade"},{"id":"dorma","name":"dormakaba · Sistemas e ferragens","url":"https://www.dormakaba.com/br-pt/oferta/produtos/ferragens-e-sistemas-para-vidro"},{"id":"luz","name":"FormaLux · Catálogo de aplicações","url":"https://www.formalux.com.br/projetos/"},{"id":"alu","name":"Alucomaxx · Catálogos e manuais","url":"https://alucomaxx.com.br/downloads/"},{"id":"portaacm","name":"DoorMaxx · Portas","url":"https://www.alucomaxxcloud.com.br/assets/Doormaxx2.pdf#page=1"},{"id":"portao","name":"Alumiconte · Montrak","url":"https://www.alumiconte.com.br/pt/montrak-conheca-o-novo-sistema-para-portoes-basculantes-da-alumiconte/"}],"kitContents":{"bt2":{"code":"BT2","reference":"bt2","appliesTo":"01.01","variant":"2M","parts":[{"position":"A","quantity":1,"name":"Trilho superior","quantityBasis":"por kit","supplierSku":null},{"position":"B","quantity":2,"name":"Capas do perfil","quantityBasis":"por kit","supplierSku":null},{"position":"C","quantity":1,"name":"Perfil de base","quantityBasis":"por kit","supplierSku":null},{"position":"D","quantity":2,"name":"Perfis de acabamento","quantityBasis":"por kit","supplierSku":null},{"position":"E","quantity":2,"name":"Perfis U laterais","quantityBasis":"por kit","supplierSku":null},{"position":"F","quantity":4,"name":"Acabamentos de ponta do trilho","quantityBasis":"por kit","supplierSku":null},{"position":"G","quantity":2,"name":"Apoios de ancoragem BT2","quantityBasis":"por kit","supplierSku":null},{"position":"H","quantity":4,"name":"Roldanas com excêntrico e rolamento","quantityBasis":"por kit","supplierSku":null},{"position":"I","quantity":4,"name":"Batentes laterais","quantityBasis":"por kit","supplierSku":null},{"position":"J","quantity":1,"name":"Guia inferior de náilon","quantityBasis":"por kit","supplierSku":null},{"position":"K","quantity":4,"name":"Parafusos Ø 3,9 × 32 mm de cabeça panela","quantityBasis":"por kit","supplierSku":null},{"position":"L","quantity":4,"name":"Buchas S6","quantityBasis":"por kit","supplierSku":null},{"position":"M","quantity":5,"name":"Parafusos Ø 3,5 × 22 mm de cabeça chata","quantityBasis":"por kit","supplierSku":null},{"position":"N","quantity":5,"name":"Buchas S5","quantityBasis":"por kit","supplierSku":null},{"position":"O","quantity":2,"name":"Rebites cegos","quantityBasis":"por kit","supplierSku":null},{"position":"P","quantity":2,"name":"Puxadores","quantityBasis":"por kit","supplierSku":null},{"position":"Q","quantity":4,"name":"Retenções de segurança em náilon","quantityBasis":"por kit","supplierSku":null},{"position":"R","quantity":1,"name":"Escova para vedar","quantityBasis":"por kit","supplierSku":null}]},"bt3":{"code":"BT3","reference":"bt3","appliesTo":"01.04","variant":"1F+2M","parts":[{"position":"A","quantity":1,"name":"Trilho superior","quantityBasis":"por kit","supplierSku":null},{"position":"B","quantity":2,"name":"Capas do perfil","quantityBasis":"por kit","supplierSku":null},{"position":"C","quantity":1,"name":"Perfil de base","quantityBasis":"por kit","supplierSku":null},{"position":"D","quantity":1,"name":"Escova para vedar","quantityBasis":"por kit","supplierSku":null},{"position":"E","quantity":2,"name":"Perfis de acabamento","quantityBasis":"por kit","supplierSku":null},{"position":"F","quantity":2,"name":"Perfis U laterais","quantityBasis":"por kit","supplierSku":null},{"position":"G","quantity":1,"name":"Perfil U de 27 mm","quantityBasis":"por kit","supplierSku":null},{"position":"H","quantity":4,"name":"Acabamentos de ponta do trilho","quantityBasis":"por kit","supplierSku":null},{"position":"I","quantity":2,"name":"Apoios de ancoragem BT3","quantityBasis":"por kit","supplierSku":null},{"position":"J","quantity":4,"name":"Roldanas com excêntrico e rolamento","quantityBasis":"por kit","supplierSku":null},{"position":"K","quantity":4,"name":"Batentes laterais","quantityBasis":"por kit","supplierSku":null},{"position":"L","quantity":2,"name":"Guias inferiores de náilon","quantityBasis":"por kit","supplierSku":null},{"position":"M","quantity":2,"name":"Cunhas de ajuste","quantityBasis":"por kit","supplierSku":null},{"position":"N","quantity":4,"name":"Parafusos Ø 3,9 × 32 mm de cabeça panela","quantityBasis":"por kit","supplierSku":null},{"position":"O","quantity":4,"name":"Buchas S6","quantityBasis":"por kit","supplierSku":null},{"position":"P","quantity":10,"name":"Parafusos Ø 3,5 × 22 mm de cabeça chata","quantityBasis":"por kit","supplierSku":null},{"position":"Q","quantity":10,"name":"Buchas S5","quantityBasis":"por kit","supplierSku":null},{"position":"R","quantity":3,"name":"Apoios de cremalheira e roldana","quantityBasis":"por kit","supplierSku":null},{"position":"S","quantity":4,"name":"Retenções da cremalheira","quantityBasis":"por kit","supplierSku":null},{"position":"T","quantity":1,"name":"Mecanismo de engrenagem","quantityBasis":"por kit","supplierSku":null},{"position":"U","quantity":null,"name":"Cremalheira","quantityBasis":"conforme largura","supplierSku":null},{"position":"V","quantity":2,"name":"Rebites cegos","quantityBasis":"por kit","supplierSku":null},{"position":"W","quantity":1,"name":"Puxador","quantityBasis":"por kit","supplierSku":null},{"position":"X","quantity":1,"name":"Retenção de segurança em náilon","quantityBasis":"por kit","supplierSku":null},{"position":"YD","quantity":1,"name":"Retenção BT3 direita","quantityBasis":"por kit","supplierSku":null},{"position":"YE","quantity":1,"name":"Retenção BT3 esquerda","quantityBasis":"por kit","supplierSku":null},{"position":"Z","quantity":2,"name":"Parafusos Allen sem cabeça M4 × 6 mm em inox","quantityBasis":"por kit","supplierSku":null}]}}}</script>
+<script>
+const data = JSON.parse(document.getElementById('catalog-data').textContent);
+const {rows, groups, sources, extra, diagrams} = data;
+const byId = new Map(rows.map(row => [row.id, row]));
+const familyName = new Map(groups.map(group => [group[0], group[1]]));
+const sourceName = new Map(sources.map(source => [source[0], source]));
+const cash = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+const decimal = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 3});
+const el = id => document.getElementById(id);
+const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
+const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+const variants = id => diagrams.filter(drawing => drawing.id === id);
+const items = [];
+let editIndex = null;
+
+function showTab(id, moveFocus = false) {
+  for (const button of document.querySelectorAll('[data-tab]')) {
+    const selected = button.dataset.tab === id;
+    el(button.dataset.tab).hidden = !selected;
+    button.setAttribute('aria-current', selected);
+  }
+  if (moveFocus) {
+    const headline = el(id).querySelector('h1');
+    headline.tabIndex = -1;
+    headline.focus();
+    window.scrollTo(0, 0);
+  }
+}
+for (const button of document.querySelectorAll('[data-tab]')) {
+  button.addEventListener('click', () => showTab(button.dataset.tab, true));
+}
+
+function drawingSvg(drawing) {
+  const {name, type, leaves, form} = drawing;
+  const viewHeight = form === 'window' ? 72 : 97;
+  const top = type === 'blind' ? 26 : type === 'rollers' ? 19 : 14;
+  const left = form === 'door' && leaves.length === 1 ? 67 : 24;
+  const width = 200 - left * 2;
+  const edge = '#123b60';
+  const fixed = '#e7edf2';
+  const moving = '#c6ebfb';
+  const line = (x1,y1,x2,y2,color=edge,size=1.8) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${size}"/>`;
+  const shape = points => `<polyline points="${points}" stroke="${edge}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const rect = (x,y,w,h,fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${edge}" stroke-width="1.8"/>`;
+  const arrow = (x,y,dir) => shape(`${x - 8 * dir},${y} ${x + 8 * dir},${y} ${x + 3 * dir},${y - 4}`) + shape(`${x + 3 * dir},${y + 4} ${x + 8 * dir},${y}`);
+  const circles = (x,y) => `<circle cx="${x}" cy="${y}" r="3" fill="white" stroke="${edge}" stroke-width="1.5"/>`;
+  let art = '';
+  if (type === 'corner' || type === 'stack') {
+    art = type === 'corner'
+      ? shape('33,24 101,24 101,99 163,99') + line(65,24,65,41) + line(101,60,118,60) + line(130,99,130,82) + arrow(81,39,-1) + arrow(122,75,1)
+      : shape('28,35 172,35 172,101') + [45,58,71,84,97].map(y => line(151,y,172,y)).join('') + arrow(92,57,1);
+    art += '<text x="100" y="119" text-anchor="middle" fill="#123b60" font-size="10">Vista superior</text>';
+  } else {
+    const cellWidth = width / leaves.length;
+    const bottom = top + viewHeight;
+    for (const [index, leaf] of [...leaves].entries()) {
+      const x = left + index * cellWidth;
+      const cx = x + cellWidth / 2;
+      const cy = top + viewHeight / 2;
+      const fill = ['opaque','gate'].includes(type) ? '#adb8c2' : leaf === 'F' ? fixed : moving;
+      art += rect(x,top,cellWidth,viewHeight,fill);
+      if (type === 'sill') {
+        art += rect(x,bottom - 18,cellWidth,18,fixed);
+      }
+      if (leaf === 'F') {
+        art += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${edge}" font-weight="700" font-size="10">F</text>`;
+      } else if (['sliding','central','rollers','blind','sill'].includes(type)) {
+        art += arrow(cx,cy,type === 'central' || type === 'sill' ? (index < leaves.length / 2 ? -1 : 1) : -1);
+      }
+      if (type === 'rollers' && leaf === 'M') {
+        art += circles(x + 9,top - 5) + circles(x + cellWidth - 9,top - 5);
+      }
+      if (type === 'awning' || type === 'tilt') art += shape(`${x + 5},${bottom - 6} ${cx},${top + 6} ${x + cellWidth - 5},${bottom - 6}`);
+      if (type === 'hopper') art += shape(`${x + 5},${top + 6} ${cx},${bottom - 6} ${x + cellWidth - 5},${top + 6}`);
+      if (['swing','tilt','fold'].includes(type)) art += shape(`${x + 5},${top + 7} ${x + cellWidth - 6},${cy} ${x + 5},${bottom - 7}`);
+      if (['opaque','pivot'].includes(type)) art += circles(x + 12,top + 5) + circles(x + 12,bottom - 5) + line(x + cellWidth - 12,cy - 8,x + cellWidth - 12,cy + 8);
+      if (type === 'blind') art += rect(x,top - 11,cellWidth,11,'#adb8c2');
+      if (type === 'gate') {
+        for (let y = top + 12; y < bottom; y += 12) art += line(x + 2,y,x + cellWidth - 2,y,edge,.8);
+        art += shape(`${cx - 6},${cy} ${cx},${cy - 6} ${cx + 6},${cy}`);
+      }
+      if (type === 'rail') art += rect(x,bottom - 8,cellWidth,8,'#adb8c2');
+    }
+    if (type === 'rollers') art += line(left - 2,top - 6,left + width + 6,top - 6);
+  }
+  return `<div class="draw"><svg viewBox="0 0 200 124" role="img" aria-label="${safe(name)}" xmlns="http://www.w3.org/2000/svg">${art}</svg></div>`;
+}
+
+function renderCatalog() {
+  const group = el('family').value;
+  const query = normalize(el('search').value.trim());
+  const onlyDrawings = el('drawings-only').checked;
+  const visible = rows.flatMap(row => {
+    if (group && row.id.slice(0,2) !== group) return [];
+    const options = variants(row.id);
+    return (options.length ? options : [null]).filter(drawing => {
+      if (onlyDrawings && !drawing) return false;
+      return normalize([row.id,row.name,drawing?.name].join(' ')).includes(query);
+    }).map(drawing => ({row,drawing}));
+  });
+  el('count').textContent = `${visible.length} resultados · ${new Set(visible.map(entry => entry.row.id)).size} códigos do catálogo`;
+  el('cards').innerHTML = visible.map(({row,drawing}) => `
+    <article class="card">
+      <div class="code">${row.id} · ${safe(familyName.get(row.id.slice(0,2)))}</div>
+      ${drawing ? drawingSvg(drawing) : ''}
+      <h3>${safe(drawing?.name || row.name)}</h3>
+      ${drawing ? `<small>${safe(row.name)}</small>` : '<small>Cadastro do Catálogo Master</small>'}
+      ${row.id === '02.05' ? '<p class="legend">Guia de materiais</p>' :
+      `<div class="actions"><button type="button" class="button" data-model="${row.id}" data-variant="${drawing?.key ?? ''}">Usar no orçamento</button>
+      ${drawing ? `<button type="button" class="button" data-image="${drawing.key}">Baixar SVG</button>` : ''} <button type="button" class="button" data-view-hardware="${row.id}">Ver ferragens</button></div>`}
+    </article>`).join('') || '<p>Nenhum resultado. Confira a especialidade ou desmarque “Somente com desenho”.</p>';
+}
+
+function showVariant(key = '') {
+  const id = el('selected').value;
+  const options = variants(id);
+  el('variant').innerHTML = '<option value="">Descrever nos campos do item</option>' +
+    options.map(d => `<option value="${d.key}">${safe(d.name)}</option>`).join('');
+  el('variant').value = options.some(d => d.key === key) ? key : '';
+  updateSelection();
+}
+
+function itemDrawing(item) {
+  return diagrams.find(d => d.key === item?.key) || diagrams.find(d => d.id === item?.id) || null;
+}
+function updateSelection() {
+  const id = el('selected').value;
+  updateQuoteHardware(id);
+  const drawing = diagrams.find(d => d.key === el('variant').value) || diagrams.find(d => d.id === id);
+  el('selected-drawing').innerHTML = drawing ? drawingSvg(drawing) : '';
+  const service = id.startsWith('13.');
+  const corner = ['01.06','01.07','01.08'].includes(id);
+  const triple = id === '01.08';
+  el('width').required = !service;
+  el('height').required = !service;
+  el('return-label').hidden = !corner;
+  el('return-width').disabled = !corner;
+  el('return-width').required = corner;
+  el('other-return-label').hidden = !triple;
+  el('other-return').disabled = !triple;
+  el('other-return').required = triple;
+  updateEstimate();
+}
+
+const costs = ['sheet-cost','parts-cost','labor-cost','extra-cost'];
+const value = id => el(id).value.trim();
+const number = id => el(id).valueAsNumber;
+const measured = id => el(id).disabled ? 0 : number(id) || 0;
+function priceFor(cost, margin) {
+  return Math.round(cost * 10000 / (10000 - margin));
+}
+function estimate() {
+  const unitCosts = costs.map(id => Math.round(number(id) * 100));
+  const cost = unitCosts.reduce((sum, cents) => sum + cents, 0);
+  const margin = Math.round(number('margin') * 100);
+  const quantity = number('qty');
+  if (!costs.every(id => el(id).validity.valid) || !el('margin').validity.valid || !el('qty').validity.valid) return null;
+  const unit = priceFor(cost, margin);
+  return {unitCosts, cost, margin, quantity, unit, total: unit * quantity};
+}
+function updateEstimate() {
+  const width = measured('width');
+  const height = measured('height');
+  const totalWidth = width + measured('return-width') + measured('other-return');
+  el('area').textContent = width && height ? `Área bruta de referência: ${decimal.format(totalWidth * height / 1e6)} m².` : '';
+  const result = estimate();
+  el('calc').textContent = result ? `Preço por conjunto: ${cash.format(result.unit / 100)} · Total do item: ${cash.format(result.total / 100)}` : '';
+  if (typeof renderHardwareCalc === 'function') renderHardwareCalc();
+}
+function clearEditor() {
+  editIndex = null;
+  el('item').reset();
+  el('save-item').textContent = 'Adicionar item';
+  el('stop-edit').hidden = true;
+  showVariant();
+}
+function quoteMeta() {
+  return {customer:value('customer'), project:value('project'), notes:value('notes')};
+}
+function displayDetails(item) {
+  const dims = item.width && item.height ? `${item.width} × ${item.height} mm` : '';
+  const side = [item.returnWidth,item.otherReturn].filter(Boolean).map(width => `${width} mm`).join(' e ');
+  return [item.location,dims,side ? `Laterais: ${side}` : '',item.material,item.finish,item.configuration].filter(Boolean).map(safe).join(' · ');
+}
+function renderItems() {
+  el('items').innerHTML = items.map((item,index) => {
+    const drawing = itemDrawing(item);
+    const n = String(index + 1).padStart(2,'0');
+    return `<article class="record quote-item">
+    <div class="item-num">${n}</div>
+    <div class="quote-draw">${drawing ? drawingSvg(drawing) : ''}</div>
+    <div>
+    <div class="record-line"><strong>${item.id} · ${safe(item.name)}</strong>
+    <div><button type="button" class="button" data-edit="${index}">Editar</button>
+    <button type="button" class="button" data-remove="${index}">Remover</button></div></div>
+    <p class="muted">${displayDetails(item)}</p>
+    ${hardwareLine(item)}
+    <p>${item.quantity} × ${cash.format(item.unit / 100)} · <strong>${cash.format(item.total / 100)}</strong></p>
+    </div>
+  </article>`;
+  }).join('') || '<p class="muted">Adicione o primeiro item do orçamento.</p>';
+  el('total').textContent = `Total: ${cash.format(items.reduce((s,item) => s + item.total, 0) / 100)}`;
+  el('print').disabled = el('quote-export').disabled = !items.length;
+}
+function saveItem(event) {
+  event.preventDefault();
+  const price = estimate();
+  const id = el('selected').value;
+  if (!price || !byId.has(id) || id === '02.05') return;
+  const key = value('variant');
+  const name = diagrams.find(drawing => drawing.key === key)?.name || byId.get(id).name;
+  const item = {id,key,name,width:measured('width'),height:measured('height'),returnWidth:measured('return-width'),
+    otherReturn:measured('other-return'),location:value('location'),material:value('material'),finish:value('finish'),
+    configuration:value('configuration'),hardwareReference:value('hardware-reference'),hardwareCalc:currentHardwareCalc(),...price};
+  const editing = editIndex !== null;
+  if (editing) items[editIndex] = item;
+  else items.push(item);
+  clearEditor();
+  el('quote-status').textContent = editing ? 'Item atualizado.' : 'Item adicionado.';
+  renderItems();
+}
+function editItem(index) {
+  const item = items[index];
+  editIndex = index;
+  el('selected').value = item.id;
+  showVariant(item.key);
+  const fields = {width:item.width || '',height:item.height || '', 'return-width':item.returnWidth || '', 'other-return':item.otherReturn || '',
+    qty:item.quantity, location:item.location, material:item.material, finish:item.finish, configuration:item.configuration,'hardware-reference':item.hardwareReference,
+    margin:item.margin / 100};
+  Object.entries(fields).forEach(([id,value]) => {el(id).value = value;});
+  costs.forEach((id,i) => {el(id).value = item.unitCosts[i] / 100;});
+  el('save-item').textContent = 'Salvar edição';
+  el('stop-edit').hidden = false;
+  el('quote-status').textContent = 'Editando item do orçamento.';
+  el('selected').focus();
+  updateEstimate();
+}
+
+function downloadFile(name,content,type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function download(name,payload) {
+  downloadFile(name,JSON.stringify(payload,null,2),'application/json');
+}
+function printQuote() {
+  const {customer,project,notes} = quoteMeta();
+  const head = [quoteCode(), customer, project].filter(Boolean).map(safe).join(' · ');
+  el('printable').innerHTML = `<h1>Liderança</h1><h2>Pré-orçamento ${safe(quoteCode())}</h2>
+    <p>${head}</p>` +
+    items.map((item, index) => {
+      const drawing = itemDrawing(item);
+      const n = String(index + 1).padStart(2,'0');
+      const hw = hardwareById.get(item.id);
+      const hwLine = hardwareLine(item) || (hw ? `<p>${safe(hw.components)}</p>` : '');
+      return `<article class="record quote-item"><div class="item-num">${n}</div><div class="quote-draw">${drawing ? drawingSvg(drawing) : ''}</div>
+        <div><h3>${item.id} · ${safe(item.name)}</h3><p>${displayDetails(item)}</p>${hwLine}
+        <p>${item.quantity} × ${cash.format(item.unit / 100)} · <strong>${cash.format(item.total / 100)}</strong></p></div></article>`;
+    }).join('') + `<p class="total">${safe(el('total').textContent)}</p>
+    <p style="white-space:pre-wrap">${safe(notes)}</p>
+    <p>Pré-orçamento sujeito à medição, à disponibilidade e à validação técnica. Ferragens já estão no custo de perfis e ferragens.</p>`;
+  window.print();
+}
+
+for (const [id,name] of groups) el('family').add(new Option(name,id));
+el('selected').add(new Option('Selecione uma tipologia',''));
+for (const [id,name] of groups) {
+  const group = document.createElement('optgroup');
+  group.label = name;
+  for (const row of rows.filter(row => row.id.startsWith(id + '.') && row.id !== '02.05')) {
+    group.append(new Option(`${row.id} · ${row.name}`,row.id));
+  }
+  el('selected').append(group);
+}
+el('source-list').innerHTML = sources.map(([,name,url,description]) => `<article class="card"><h3>${safe(name)}</h3>
+<p>${safe(description)}</p><a href="${safe(url)}" target="_blank" rel="noopener noreferrer">Abrir referência</a></article>`).join('');
+el('market').innerHTML = extra.map(([id,name,key,status]) => `<li><strong>${id}</strong> · ${safe(name)}<br>
+<small>${safe(status)} · <a href="${safe(sourceName.get(key)[2])}" target="_blank" rel="noopener noreferrer">${safe(sourceName.get(key)[1])}</a></small></li>`).join('');
+for (const id of ['family','search','drawings-only']) el(id).addEventListener('input',renderCatalog);
+el('cards').addEventListener('click', event => {
+  const view = event.target.closest('[data-view-hardware]');
+  if (view) {openHardware(view.dataset.viewHardware); return;}
+  const imageButton = event.target.closest('[data-image]');
+  if (imageButton) {
+    const drawing = diagrams.find(d => d.key === imageButton.dataset.image);
+    const markup = drawingSvg(drawing).replace(/^<div class="draw">|<\/div>$/g,'');
+    downloadFile(`Lideranca-${drawing.key}.svg`,markup,'image/svg+xml');
+    return;
+  }
+  const button = event.target.closest('[data-model]');
+  if (!button) return;
+  clearEditor();
+  el('selected').value = button.dataset.model;
+  showVariant(button.dataset.variant);
+  el('quote-status').textContent = '';
+  showTab('quote',true);
+});
+el('selected').addEventListener('change', () => {el('hardware-reference').value = ''; showVariant();});
+el('variant').addEventListener('change',updateSelection);
+el('item').addEventListener('input',updateEstimate);
+el('item').addEventListener('submit',saveItem);
+el('stop-edit').addEventListener('click',() => {clearEditor(); el('quote-status').textContent = 'Edição cancelada.';});
+el('items').addEventListener('click',event => {
+  if (event.target.dataset.edit !== undefined) editItem(Number(event.target.dataset.edit));
+  if (event.target.dataset.remove !== undefined) {
+    const index = Number(event.target.dataset.remove);
+    items.splice(index,1);
+    if (editIndex === index) clearEditor();
+    else if (editIndex !== null && editIndex > index) editIndex--;
+    el('quote-status').textContent = 'Item removido.';
+    renderItems();
+  }
+});
+el('print').addEventListener('click',printQuote);
+el('quote-export').addEventListener('click',() => download('Lideranca-Pre-Orcamento.json',{schemaVersion:2,quoteNumber:quoteCode(),currency:'BRL',valueUnit:'centavos',...quoteMeta(),items:items.map((item,index)=>({number:index+1,...item}))}));
+el('new-quote').addEventListener('click',() => {
+  if (items.length && !confirm('Abrir um novo orçamento? Os itens desta tela serão limpos. Exporte o JSON se ainda precisar deles.')) return;
+  items.splice(0, items.length);
+  editIndex = null;
+  quoteSeq += 1;
+  try { localStorage.setItem(quoteSeqKey, String(quoteSeq)); } catch {}
+  el('customer').value = '';
+  el('project').value = '';
+  el('notes').value = '';
+  clearEditor();
+  renderQuoteNumber();
+  renderItems();
+  el('quote-status').textContent = 'Novo orçamento ' + quoteCode() + '.';
+});
+el('catalog-export').addEventListener('click',() => download('Lideranca-Catalogo-Tipologias.json',data));
+
+
+const {hardware, partReferences, documents, kitContents} = data;
+const hardwareById = new Map(hardware.map(record => [record.id, record]));
+const referenceById = new Map(partReferences.map(record => [record.id, record]));
+const documentById = new Map(documents.map(record => [record.id, record]));
+
+function referenceLink(ref) {
+  const doc = documentById.get(ref.document);
+  if (!doc.url) return `${safe(doc.name)}${ref.page ? ` · p. ${safe(ref.page)}` : ''}`;
+  const suffix = ref.page ? ` · p. ${safe(ref.page)}` : '';
+  const url = ref.document === 'tec' && ref.page ? `${doc.url}#page=${ref.page.split('–')[0]}` : doc.url;
+  return `<a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(doc.name)}${suffix}</a>`;
+}
+function catalogReferences(entry) {
+  return entry.references.map(id => referenceById.get(id));
+}
+function renderHardware() {
+  const family = el('hardware-family').value;
+  const mode = el('hardware-mode').value;
+  const query = normalize(el('hardware-search').value.trim());
+  const matches = hardware.filter(entry => {
+    if (family && !entry.id.startsWith(family + '.')) return false;
+    if (mode === 'with' && !catalogReferences(entry).some(ref => ['kit','kit parcial','peça','linha'].includes(ref.kind))) return false;
+    if (mode === 'project' && entry.review !== 'Projeto técnico') return false;
+    return normalize([entry.id,entry.name,entry.components,entry.note,...catalogReferences(entry).flatMap(ref => [ref.code,ref.brand,ref.name])].join(' ')).includes(query);
+  });
+  el('hardware-count').textContent = `${matches.length} de ${hardware.length} tipologias · F = fixa · M = móvel`;
+  el('hardware-list').innerHTML = matches.map(entry => {
+    const references = catalogReferences(entry);
+    const refs = references.length ? `<div class="table-wrap"><table>
+      <thead><tr><th scope="col">Referência</th><th scope="col">Componente ou aplicação</th><th scope="col">Origem</th></tr></thead>
+      <tbody>${references.map(ref => `<tr><td><strong>${safe(ref.code)}</strong><br><small>${safe(ref.brand)} · ${safe(ref.kind)}</small></td><td>${safe(ref.name)}</td><td>${referenceLink(ref)}</td></tr>`).join('')}</tbody>
+      </table></div>` : '<p class="legend">Código comercial a confirmar com o fornecedor da linha escolhida.</p>';
+    const kit = references.map(ref => kitContents[ref.id]).filter(Boolean)[0];
+    const contents = kit ? `<details class="kit-detail"><summary>Conferir a composição do kit ${safe(kit.code)}</summary>
+      <p class="legend">Quantidades por kit conforme o manual. As letras são posições do manual. Ao custear o kit fechado, evite somar as peças que já vêm nele.</p>
+      <div class="table-wrap"><table><thead><tr><th>Posição</th><th>Componente</th><th>Qtd. no kit</th></tr></thead>
+      <tbody>${kit.parts.map(part => `<tr><td>${safe(part.position)}</td><td>${safe(part.name)}</td><td>${part.quantity ?? 'Conforme a largura do vão'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="legend">${referenceLink(referenceById.get(kit.reference))}</p></details>` : '';
+    const available = entry.id !== '02.05';
+    return `<details class="panel hardware-row" id="hw-${entry.id}">
+      <summary><span class="code">${entry.id}</span><strong>${safe(entry.name)}</strong><span class="hardware-status">${safe(entry.review)}</span></summary>
+      <div class="hardware-content">
+        <h3>Componentes para cotar</h3><p>${safe(entry.components)}</p>
+        <p class="note">${safe(entry.note)}</p>
+        <h3>Referências de catálogo</h3>${refs}${contents}
+        ${available ? `<div class="actions"><button type="button" class="button primary" data-hardware-quote="${entry.id}">${entry.review === 'Projeto técnico' ? 'Abrir pré-orçamento' : 'Usar no orçamento'}</button></div>` : ''}
+      </div></details>`;
+  }).join('') || '<p>Nenhum modelo com esses filtros.</p>';
+}
+function openHardware(id) {
+  el('hardware-family').value = '';
+  el('hardware-mode').value = '';
+  el('hardware-search').value = id;
+  renderHardware();
+  const entry = el('hw-' + id);
+  if (entry) entry.open = true;
+  showTab('hardware',true);
+}
+for (const [id,name] of groups) el('hardware-family').add(new Option(name,id));
+for (const id of ['hardware-family','hardware-search','hardware-mode']) el(id).addEventListener('input',renderHardware);
+el('hardware-list').addEventListener('click',event => {
+  const button = event.target.closest('[data-hardware-quote]');
+  if (!button) return;
+  clearEditor();
+  el('selected').value = button.dataset.hardwareQuote;
+  showVariant();
+  el('quote-status').textContent = '';
+  showTab('quote',true);
+});
+el('download-hardware').addEventListener('click',() => download('Lideranca-Base-de-Ferragens.json',{
+  schemaVersion:data.schemaVersion, codeRevision:data.codeRevision, groups, hardware, partReferences, documents, kitContents
+}));
+renderHardware();
+
+
+
+const piecePriceKey = 'lideranca.precos.ferragens.v1';
+let piecePrices = {};
+try { piecePrices = JSON.parse(localStorage.getItem(piecePriceKey)) || {}; } catch {}
+let hardwareSig = '';
+
+function leafInfo() {
+  const id = value('selected');
+  const drawing = diagrams.find(d => d.key === value('variant')) || diagrams.find(d => d.id === id);
+  const leaves = drawing?.leaves || '';
+  return { drawing, type: drawing?.type || '', fixed: [...leaves].filter(c => c==='F').length, moving: [...leaves].filter(c => c==='M').length };
+}
+function matchingKit(id) {
+  return Object.values(kitContents).find(kit => kit.appliesTo === id) || null;
+}
+function pushLine(lines, name, per, unit) {
+  if (!per) return;
+  lines.push({ name, per, unit, total: per });
+}
+function computeHardware() {
+  const id = value('selected');
+  const entry = typeof hardwareById === 'undefined' ? null : hardwareById.get(id);
+  if (!entry) return null;
+  const width = measured('width');
+  const height = measured('height');
+  const sets = Math.max(1, Number.isFinite(number('qty')) ? number('qty') : 1);
+  if (!width || !height) return { pending: true };
+  const w = width / 1000;
+  const h = height / 1000;
+  const info = leafInfo();
+  const kit = matchingKit(id);
+  const lines = [];
+  if (kit) {
+    for (const part of kit.parts) {
+      const perSet = part.quantity == null ? w : part.quantity;
+      lines.push({ name: part.name, per: perSet, unit: part.quantity == null ? 'm' : 'un', total: perSet * sets, kit: kit.code });
+    }
+  } else {
+    const slide = ['sliding','central','rollers','sill','corner','stack'].includes(info.type);
+    const swing = ['swing','fold','gate'].includes(info.type);
+    const pivot = info.type === 'pivot';
+    const awning = ['awning','hopper','tilt'].includes(info.type);
+    const moving = info.moving;
+    const fixed = info.fixed;
+    if (slide) {
+      pushLine(lines, 'Trilho superior', w, 'm');
+      pushLine(lines, 'Guia inferior', w, 'm');
+      pushLine(lines, 'Roldanas', 2 * moving, 'un');
+      pushLine(lines, 'Puxadores', moving, 'un');
+      pushLine(lines, 'Batentes', 2, 'un');
+      pushLine(lines, 'Perfil U da folha fixa', h * fixed, 'm');
+    } else if (swing) {
+      pushLine(lines, 'Dobradiças', 3 * Math.max(moving, 1), 'un');
+      pushLine(lines, 'Puxadores', Math.max(moving, 1), 'un');
+      pushLine(lines, 'Fechadura', Math.max(moving, 1), 'un');
+      pushLine(lines, 'Batente', 2 * h + w, 'm');
+    } else if (pivot) {
+      pushLine(lines, 'Pivô', Math.max(moving, 1), 'un');
+      pushLine(lines, 'Puxadores', Math.max(moving, 1), 'un');
+      pushLine(lines, 'Batente', 2 * h + w, 'm');
+    } else if (awning) {
+      pushLine(lines, 'Braços / compassos', 2 * Math.max(moving, 1), 'un');
+      pushLine(lines, 'Puxadores', Math.max(moving, 1), 'un');
+    } else if (info.type === 'fixed' || info.type === 'rail' || info.type === 'opaque') {
+      pushLine(lines, 'Perfil de base', w, 'm');
+      pushLine(lines, 'Montantes', h * Math.max(fixed, 1), 'm');
+    } else if (moving || fixed) {
+      pushLine(lines, 'Puxadores', moving, 'un');
+      pushLine(lines, 'Folhas', moving + fixed, 'un');
+    }
+    lines.forEach(line => { line.total = line.per * sets; });
+  }
+  return { lines, sets, kit: kit?.code || '', review: entry.review };
+}
+function readPiecePrices() {
+  for (const input of document.querySelectorAll('[data-piece-price]')) {
+    const amount = input.valueAsNumber;
+    if (Number.isFinite(amount) && amount >= 0) piecePrices[input.dataset.piecePrice] = amount;
+  }
+  try { localStorage.setItem(piecePriceKey, JSON.stringify(piecePrices)); } catch {}
+}
+function hardwareMoney(est) {
+  return est.lines.reduce((sum, line) => sum + line.total * (Number(piecePrices[line.name]) || 0), 0);
+}
+function renderHardwareCalc() {
+  const box = el('hardware-calc');
+  if (!box) return null;
+  readPiecePrices();
+  const est = computeHardware();
+  if (!est || est.pending || !est.lines.length) {
+    hardwareSig = '';
+    box.innerHTML = est?.pending ? '<p class="legend">Informe a largura e a altura para calcular as ferragens.</p>' : '';
+    return est;
+  }
+  const sig = est.lines.map(line => line.name + ':' + line.total + line.unit).join('|') + '|' + est.kit;
+  if (sig !== hardwareSig) {
+    hardwareSig = sig;
+    const caption = est.kit ? `Kit ${safe(est.kit)} · quantidades do manual × ${est.sets} conjunto(s)` : `Cálculo pela tipologia × ${est.sets} conjunto(s)`;
+    box.innerHTML = `<p class="legend">${caption}${est.review === 'Projeto técnico' ? ' · confirme no projeto' : ''}</p>
+      <div class="table-wrap"><table class="hardware-calc"><thead><tr><th>Peça</th><th>Qtd.</th><th>R$ un.</th><th>R$</th></tr></thead><tbody>
+      ${est.lines.map(line => `<tr><td>${safe(line.name)}</td><td>${decimal.format(line.total)} ${line.unit}</td>
+        <td><input data-piece-price="${safe(line.name)}" type="number" min="0" step="0.01" value="${piecePrices[line.name] ? piecePrices[line.name] : ''}" aria-label="Preço de ${safe(line.name)}"></td>
+        <td data-line-total="${safe(line.name)}"></td></tr>`).join('')}
+      </tbody></table></div><p class="hw-total" id="hardware-total"></p>
+      <div class="actions"><button type="button" class="button" id="apply-hardware">Lançar em perfis e ferragens</button></div>`;
+  }
+  for (const line of est.lines) {
+    const cell = box.querySelector(`[data-line-total="${CSS.escape(line.name)}"]`);
+    const amount = line.total * (Number(piecePrices[line.name]) || 0);
+    if (cell) cell.textContent = amount ? cash.format(amount) : '—';
+  }
+  const total = hardwareMoney(est);
+  const node = el('hardware-total');
+  if (node) node.textContent = total ? `Ferragens: ${cash.format(total)}` : 'Informe o preço unitário para obter o valor das ferragens.';
+  return est;
+}
+function currentHardwareCalc() {
+  const est = computeHardware();
+  if (!est || est.pending || !est.lines?.length) return null;
+  readPiecePrices();
+  return { kit: est.kit, sets: est.sets, total: Math.round(hardwareMoney(est) * 100) / 100,
+    lines: est.lines.map(line => ({ name: line.name, total: line.total, unit: line.unit, unitPrice: Number(piecePrices[line.name]) || 0 })) };
+}
+function hardwareLine(item) {
+  const calc = item.hardwareCalc;
+  if (!calc?.lines?.length) return '';
+  const preview = calc.lines.slice(0, 6).map(line => `${safe(line.name)} ${decimal.format(line.total)} ${safe(line.unit)}`).join(' · ');
+  const more = calc.lines.length > 6 ? ' · …' : '';
+  const money = calc.total ? ` · ${cash.format(calc.total)}` : '';
+  return `<p class="legend">Ferragens${calc.kit ? ' · kit ' + safe(calc.kit) : ''}: ${preview}${more}${money}</p>`;
+}
+el('quote-hardware').addEventListener('click', event => {
+  if (event.target.id !== 'apply-hardware') return;
+  const est = computeHardware();
+  if (!est?.lines?.length) return;
+  readPiecePrices();
+  const total = hardwareMoney(est);
+  el('parts-cost').value = (Math.round(total * 100) / 100).toFixed(2);
+  updateEstimate();
+  el('quote-status').textContent = 'Custo de perfis e ferragens atualizado com o cálculo.';
+});
+
+function updateQuoteHardware(id) {
+  const entry = hardwareById.get(id);
+  el('quote-hardware').hidden = !entry;
+  el('quote-parts').textContent = entry?.components ?? '';
+  el('quote-review').textContent = entry?.review === 'Projeto técnico'
+    ? 'Peças de projeto técnico. O valor já entra em perfis e ferragens; confirme só a especificação.'
+    : (entry ? 'Valor já lançado em perfis e ferragens.' : '');
+}
+el('view-quote-hardware').addEventListener('click', () => openHardware(el('selected').value));
+const quoteSeqKey = 'lideranca.orcamento.seq';
+let quoteSeq = 1;
+try { quoteSeq = Math.max(1, Number(localStorage.getItem(quoteSeqKey)) || 1); } catch {}
+function quoteCode() { return 'ORC-' + String(quoteSeq).padStart(4,'0'); }
+function renderQuoteNumber() {
+  const node = el('quote-number');
+  if (node) node.textContent = quoteCode();
+}
+renderCatalog();
+showVariant();
+renderQuoteNumber();
+renderItems();
+showTab('hardware');
+
+</script>
+</body></html>
